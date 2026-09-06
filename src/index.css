@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ── Arc Reactor Animations ─────────────────────────────────────────── */
+@keyframes ripple {
+  0%   { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@keyframes particle-drift-0 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  25%  { transform: translate(-12px, -8px); opacity: 1; }
+  50%  { transform: translate(6px, -16px); opacity: 0.6; }
+  75%  { transform: translate(10px, 4px); opacity: 0.8; }
+}
+@keyframes particle-drift-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  25%  { transform: translate(14px, -6px); opacity: 0.9; }
+  50%  { transform: translate(-8px, 12px); opacity: 0.5; }
+  75%  { transform: translate(-14px, -4px); opacity: 0.7; }
+}
+@keyframes particle-drift-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  25%  { transform: translate(-10px, 10px); opacity: 0.8; }
+  50%  { transform: translate(12px, 6px); opacity: 0.4; }
+  75%  { transform: translate(-6px, -12px); opacity: 0.9; }
+}
+@keyframes particle-drift-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  25%  { transform: translate(8px, 12px); opacity: 0.7; }
+  50%  { transform: translate(-14px, -6px); opacity: 1; }
+  75%  { transform: translate(6px, -10px); opacity: 0.5; }
+}
+
+@keyframes liquid-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%  { transform: scale(1.15); filter: brightness(1.4); }
+}
+
+@keyframes spin_12s_linear_infinite {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes spin_15s_linear_infinite {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* ── Neural Schema Animations ───────────────────────────────────────── */
+@keyframes schema-outer-ring {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes core-pulse {
+  0%, 100% { transform: scale(1); }
+  50%  { transform: scale(1.3); }
+}
+
+@keyframes schema-pulse {
+  0%   { transform: scale(0.9); opacity: 0.6; }
+  50%  { transform: scale(1.05); opacity: 0.2; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ── Scrollbar styling ──────────────────────────────────────────────── */
+.scrollbar-thin::-webkit-scrollbar { width: 3px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(245,158,11,0.08); border-radius: 4px; }
+.scrollbar-thin::-webkit-scrollbar-thumb:hover { background: rgba(245,158,11,0.15); }

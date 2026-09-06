@@ -1,0 +1,6 @@
+{
+  "name": "Jarvis Virtual OS",
+  "description": "An immersive, voice-controlled virtual operating system dashboard simulation powered by NVIDIA NIM, featuring dynamic app launching, virtual file system, real-time web searches, adaptive workflows, and multitasking automation.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_NVIDIA_NIM"]
+}

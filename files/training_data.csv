@@ -1,0 +1,1655 @@
+text,label
+analyze user retention metrics to find which segment is growing fastest,analytics
+the database connection just crashed and threw a 500 internal server error,exception_handling
+can you relaunch YouTube for me,workflow_automation
+create a script to fetch the latest pull requests from the Stripe API and save it as a JSON file,api_integration
+"can you write an integration module in Python that connects to the Discord API, fetches yesterday's transaction logs, and sends a notification",api_integration
+search the web for the best beginner guitar for under $300,knowledge_retrieval
+google the best noise-cancelling headphones,knowledge_retrieval
+the pipeline keeps throwing a 500 internal server error every time I try loading the dashboard,exception_handling
+I got a 404 not found error while clicking the login button,exception_handling
+create a quarterly summary of team attendance and export it as an Excel spreadsheet,reporting
+build an integration that pulls user profile data from a GraphQL endpoint and sends a notification,api_integration
+I got a segmentation fault while deploying the update,exception_handling
+the console is full of a timeout error messages after running the daily backup script,exception_handling
+"Close Word, start YouTube, and switch to dark mode",workflow_automation
+"please debug the logs, my script is throwing a null pointer exception",exception_handling
+look at revenue trends and visualize the moving average using a pivot table,analytics
+write a JavaScript script that connects to the Slack API,api_integration
+find the handwritten note on my desktop and extract each line item,document_processing
+summarize user engagement for the weekly period as an Excel spreadsheet,reporting
+The application keeps throwing a massive stack trace with a segmentation fault every time I click the submit button.,exception_handling
+Clear the clipboard history and restart the computer,workflow_automation
+build a dashboard that comprehensively compares error rates across the last year,reporting
+run a deep analytics query on historical sales data to find the biggest outliers,analytics
+set up a routine that fires up Zoom every time I wake up my computer,workflow_automation
+please transfer this chat to a human representative,human_escalation
+crunch the numbers on the survey responses to find the return on investment,analytics
+my python program keeps throwing a 404 not found error every time I try connecting to the database,exception_handling
+can you find out the latest React best practices and tell me if it's worth buying,knowledge_retrieval
+generate a Node.js component that fetches data from the Slack API and displays it in a grid,api_integration
+I need to speak to a real human being right now,human_escalation
+create a Go file that hits the Shopify API and displays it in a dashboard,api_integration
+please close OneNote and lock the screen,workflow_automation
+create a monthly summary of website traffic and export it as an Excel spreadsheet,reporting
+Relaunch YouTube and shut down Zoom,workflow_automation
+dig into churn data to find the moving average,analytics
+I need to securely authenticate with the GitHub API to pull down upcoming calendar events,api_integration
+what does the internet say about how to fix a leaky faucet?,knowledge_retrieval
+write a TypeScript script to connect to the Shopify API and fetch recent tweets,api_integration
+write a Python script to connect to the Shopify API and fetch the latest pull requests,api_integration
+go through this invoice and list out the key findings,document_processing
+"This is incredibly frustrating, please get me a human agent",human_escalation
+"escalate this to a live agent, I was overcharged on my last invoice",human_escalation
+can you help me figure out why restarting the service triggers a null pointer exception,exception_handling
+build a webhook handler in JavaScript for the Google Calendar API that posts them to Slack,api_integration
+find the most recent articles about the latest news on AI,knowledge_retrieval
+OCR this PDF document and extract the executive summary,document_processing
+please analyze website session data from the past year and give me a breakdown of which channel converts best,analytics
+This is incredibly frustrating. can I please talk to an actual human?,human_escalation
+put together an Excel spreadsheet on user engagement for the whole department,reporting
+Close every tab except this one and switch to dark mode,workflow_automation
+can you fire up the browser for me,workflow_automation
+put together an Excel spreadsheet on sales performance for the stakeholders,reporting
+My workflow completely crashed after I tried to automate the daily backup using that new python script.,exception_handling
+generate a TypeScript component that fetches data from the Stripe API and displays it in a grid,api_integration
+I want to understand the moving average -- can you dig into historical sales data?,analytics
+convert all the scanned forms in my downloads folder into a markdown file,document_processing
+search the web for the best laptops under $1000,knowledge_retrieval
+generate an Excel spreadsheet covering system usage and send it to the team by end of day,reporting
+scan this research paper and convert the text into a JSON file,document_processing
+why does the website keep throwing a null pointer exception?,exception_handling
+summarize server uptime and CPU usage for the monthly period as a CSV file,reporting
+open notepad and write a coding in it,workflow_automation
+"Pull up my code editor, then arrange my windows side by side",workflow_automation
+build a webhook handler in Python for the Shopify API that writes it to a database,api_integration
+search for recent breakthroughs in quantum computing and bookmark the best source you find,knowledge_retrieval
+Generate a highly detailed PDF report comparing the server uptime and CPU usage statistics over the entire month.,reporting
+the website just crashed and threw a 500 internal server error,exception_handling
+can you help me figure out why clicking the login button triggers an out of memory error,exception_handling
+pull churn data from this fiscal year and chart the churn rate as a correlation matrix,analytics
+can you connect me with a human agent because I can't reset my password no matter what I try,human_escalation
+"can you write an integration module in TypeScript that connects to the Discord API, fetches the current weather, and displays it in a dashboard",api_integration
+I absolutely must speak to a real human being immediately,human_escalation
+create a end-of-day summary of revenue by region and export it as a dashboard,reporting
+can you please get me on the line with your human colleague because the automated system keeps looping me back here,human_escalation
+scan this resume and convert the text into a single compiled PDF,document_processing
+"escalate this to someone on your support team, this issue has been open for over a week",human_escalation
+scan this 50-page report and convert the text into a CSV file,document_processing
+go through this PDF document and list out the summary section,document_processing
+generate a Python function that authenticates with the OpenWeather API and retrieves the latest commits,api_integration
+turn this spreadsheet into a spreadsheet and highlight the action items,document_processing
+"Exit out of Netflix, fire up the browser, and snap this window to the left",workflow_automation
+create a dashboard showing app crash rates over the past month,reporting
+calculate seasonal patterns and plot it as a correlation matrix,analytics
+my python program is frozen and won't respond,exception_handling
+look at revenue trends and visualize the biggest outliers using a line graph,analytics
+look into the population of Canada for me and give me a quick overview,knowledge_retrieval
+can you help me figure out why uploading the file triggers a blue screen of death,exception_handling
+summarize server uptime and CPU usage for the quarterly period as a PDF report,reporting
+can you help me figure out why connecting to the database triggers a blue screen of death,exception_handling
+write a Python script to connect to the OpenWeather API and fetch the latest messages,api_integration
+I need a end-of-day breakdown of task completion rates as a CSV file,reporting
+please transfer this chat to your supervisor,human_escalation
+generate a JavaScript function that authenticates with the OpenAI API and retrieves yesterday's transaction logs,api_integration
+look up the best laptops under $1000 and open the top result in a new tab,knowledge_retrieval
+I need a script that handles compressing old project folders whenever I start my laptop,workflow_automation
+summarize sales performance for the quarterly period as a dashboard,reporting
+scan this handwritten note and convert the text into a single compiled PDF,document_processing
+I'm really frustrated right now. can I please talk to a real person?,human_escalation
+"I'm really frustrated right now, please get me a customer service rep",human_escalation
+Open Photoshop and close Spotify,workflow_automation
+please analyze historical sales data from the last six months and give me a breakdown of which segment is growing fastest,analytics
+reboot the system immediately and stop all running processes,workflow_automation
+compile the revenue by region data into a PDF report and email it to my manager,reporting
+minimize all tabs and open chatgpt,workflow_automation
+"read this contract, pull out every email address, and put it in a CSV file",document_processing
+can you connect me with a human representative because nobody has responded to my last three emails,human_escalation
+calculate the biggest outliers and plot it as a scatter plot,analytics
+look at website session data and visualize where we lost the most users using a pivot table,analytics
+"read this spreadsheet, pull out the executive summary, and put it in a single compiled PDF",document_processing
+build a webhook handler in TypeScript for the YouTube Data API that emails me a summary,api_integration
+search the web for the population of Canada,knowledge_retrieval
+put together a PDF report on team attendance for the team,reporting
+look up reviews of the new iPhone and tell me if it's worth buying,knowledge_retrieval
+"read this Word document, pull out every phone number, and put it in a Word document",document_processing
+run a deep query on historical sales data from the past year,analytics
+search for the fastest way to learn Spanish and open the top result in a new tab,knowledge_retrieval
+create a dashboard showing task completion rates over the past quarter,reporting
+This automated system isn't helping me at all. can I please talk to a customer service rep?,human_escalation
+Mirror my display and disable notifications for an hour,workflow_automation
+can you launch Telegram for me,workflow_automation
+the console is full of a connection refused error messages after submitting the form,exception_handling
+look at website session data from the last quarter,analytics
+can you find out the fastest way to learn Spanish and list the pros and cons,knowledge_retrieval
+find the most recent articles about the population of Canada,knowledge_retrieval
+build a PDF report that comprehensively compares customer support tickets across the last year,reporting
+can you connect me with a manager because the automated system keeps looping me back here,human_escalation
+set up a routine that fires up my code editor every time I open my ide,workflow_automation
+I got a blue screen of death when trying to run the analytics report,exception_handling
+build a CSV file that comprehensively compares website traffic across the last year,reporting
+put together a PDF report on customer support tickets for my manager,reporting
+build a dashboard that comprehensively compares server uptime and CPU usage across the last month,reporting
+I need to securely authenticate with the Shopify API to pull down upcoming calendar events,api_integration
+extract the total amount due from this scanned form and save as a spreadsheet,document_processing
+I need a quarterly breakdown of team attendance as a PDF report,reporting
+"I'm tired of doing this by hand, please automate the process of archiving last month's files",workflow_automation
+create a Python file that hits the GitHub API and saves it to a CSV file,api_integration
+can you connect me with a human agent because my account has been locked for three days,human_escalation
+run a deep query on the survey responses from the last quarter,analytics
+can you connect me with someone on your support team because I was overcharged on my last invoice,human_escalation
+the mobile app keeps throwing an unhandled exception every time I try deploying the update,exception_handling
+write a JavaScript script that connects to the Twitter API,api_integration
+pull up how photosynthesis works and open the top result in a new tab,knowledge_retrieval
+"Close the browser, open Spotify, and mirror my display",workflow_automation
+build an integration that pulls my playlist data from the Google Calendar API and displays it in a dashboard,api_integration
+calculate the churn rate and plot it as a line graph,analytics
+the website keeps throwing an unhandled exception every time I try deploying the update,exception_handling
+compile the server uptime and CPU usage data into a dashboard and email it to the team,reporting
+"escalate this to an actual human, the automated system keeps looping me back here",human_escalation
+look into the weather in Tokyo next week for me and read me the highlights,knowledge_retrieval
+"Talking to a bot isn't solving anything, please get me a live agent",human_escalation
+Lock the screen and restart explorer.exe,workflow_automation
+put together a CSV file on sales performance for my boss,reporting
+create a weekly summary of error rates and export it as a dashboard,reporting
+the server hangs indefinitely when clicking the login button,exception_handling
+I need a comprehensive summary of all the dates mentioned from that resume,document_processing
+build a PDF report that comprehensively compares system usage across the last quarter,reporting
+go through this research paper and list out the tables,document_processing
+can you help me figure out why loading the dashboard triggers a null pointer exception,exception_handling
+build a webhook handler in Node.js for the YouTube Data API that saves it as a JSON file,api_integration
+Minimize all my windows and disable notifications for an hour,workflow_automation
+generate a TypeScript component that fetches data from the OpenWeather API and displays it in a grid,api_integration
+"Open Netflix, then move this to my second monitor",workflow_automation
+compile the sales performance data into a PDF report and email it to the team,reporting
+write a JavaScript script that connects to the YouTube Data API,api_integration
+please analyze the customer database from last week and give me a breakdown of where we lost the most users,analytics
+I need a script that handles sorting my desktop icons whenever I plug in my monitor,workflow_automation
+"can you write an integration module in TypeScript that connects to the Shopify API, fetches the latest commits, and posts them to Slack",api_integration
+summarize system usage for the quarterly period as a dashboard,reporting
+scan this 50-page report and convert the text into a JSON file,document_processing
+run a deep query on app usage logs from the past year,analytics
+"This is incredibly frustrating, please get me a manager",human_escalation
+pull the action items out of this scanned form and format it as a Word document,document_processing
+I got a segmentation fault while running the daily backup script,exception_handling
+generate a monthly report on app crash rates,reporting
+summarize app crash rates for the monthly period as an Excel spreadsheet,reporting
+build a webhook handler in Go for the Discord API that emails me a summary,api_integration
+search for reviews of the new iPhone and compare the top two options,knowledge_retrieval
+dig into website session data from the past year,analytics
+go through this meeting transcript and list out the executive summary,document_processing
+can you help me figure out why compiling the code triggers a kernel panic,exception_handling
+"Kill Notepad, start my IDE, and mute all notifications",workflow_automation
+the database connection keeps throwing a deadlock every time I try restarting the service,exception_handling
+my workflow completely crashed after deploying the update,exception_handling
+Disable notifications for an hour and resize this window to half the screen,workflow_automation
+dig through the web and find me info on who won the world cup in 2022,knowledge_retrieval
+pull all the dates mentioned out of this resume and format it as a markdown file,document_processing
+analyze churn data to find the return on investment,analytics
+summarize system usage for the weekly period as an Excel spreadsheet,reporting
+look at historical sales data to find where we lost the most users,analytics
+"I'm trying to remember how photosynthesis works, can you look it up",knowledge_retrieval
+generate a end-of-day report on error rates,reporting
+generate a Go component that fetches data from the GitHub API and displays it in a grid,api_integration
+search for how to fix a leaky faucet and summarize the top three articles,knowledge_retrieval
+every morning I want you to boot up the browser and organize my downloads folder,workflow_automation
+search for the best noise-cancelling headphones and give me a quick overview,knowledge_retrieval
+generate a TypeScript function that authenticates with the Shopify API and retrieves the current weather,api_integration
+Lock the screen and kill any unresponsive processes,workflow_automation
+I need a comprehensive summary of every email address from that meeting transcript,document_processing
+kill the stuck process in task manager and restart the explorer,workflow_automation
+"please debug the logs, the backend service is throwing a stack overflow",exception_handling
+look into how photosynthesis works for me and summarize the top three articles,knowledge_retrieval
+Talking to a bot isn't solving anything. can I please talk to a human agent?,human_escalation
+build an integration that pulls the newest orders from the Google Calendar API and posts them to Slack,api_integration
+extract the action items from this spreadsheet and save as a spreadsheet,document_processing
+I'm getting a null pointer exception when I try submitting the form,exception_handling
+can you relaunch Firefox for me,workflow_automation
+summarize server uptime and CPU usage for the monthly period as a dashboard,reporting
+put together a slide deck on app crash rates for my boss,reporting
+"read this invoice, pull out every email address, and put it in a spreadsheet",document_processing
+I want to understand which channel converts best -- can you dig into user retention metrics?,analytics
+compile the system usage data into a CSV file and email it to the team,reporting
+I want to understand where we lost the most users -- can you look at conversion rates?,analytics
+I want to understand the moving average -- can you analyze user retention metrics?,analytics
+generate a JavaScript function that authenticates with a GraphQL endpoint and retrieves upcoming calendar events,api_integration
+I'm getting a permission denied error when I try connecting to the database,exception_handling
+can you connect me with a customer service rep because I've been charged twice this month,human_escalation
+calculate the return on investment and plot it as a trendline,analytics
+Talking to a bot isn't solving anything. can I please talk to your supervisor?,human_escalation
+go through this Word document and list out the action items,document_processing
+I got a deadlock while running the daily backup script,exception_handling
+I need a comprehensive summary of the action items from that scanned form,document_processing
+search for the history of the Roman Empire and give me a quick overview,knowledge_retrieval
+write a Go script to connect to the Twitter API and fetch open issues,api_integration
+forward my case to a human agent right away,human_escalation
+build an integration that pulls yesterday's transaction logs from the Shopify API and saves it to a CSV file,api_integration
+write a Python script that connects to the GitHub API,api_integration
+"please debug the logs, the login page is throwing a 500 internal server error",exception_handling
+"read this scanned form, pull out the key findings, and put it in a CSV file",document_processing
+This is incredibly frustrating. can I please talk to a real person?,human_escalation
+I need a daily breakdown of website traffic as a PDF report,reporting
+go through this spreadsheet and list out the summary section,document_processing
+search the web for the fastest way to learn Spanish,knowledge_retrieval
+why did the system throw an out of memory error when compiling the code?,exception_handling
+can you help me figure out why submitting the form triggers a permission denied error,exception_handling
+I want to understand where we lost the most users -- can you run a deep query on conversion rates?,analytics
+"This is incredibly frustrating, please get me a live agent",human_escalation
+analyze the customer database from the last quarter,analytics
+summarize revenue by region for the monthly period as a CSV file,reporting
+search for the best laptops under $1000 and summarize the top three articles,knowledge_retrieval
+"I'm really frustrated right now, please get me someone on your support team",human_escalation
+search the web for the current price of bitcoin,knowledge_retrieval
+I'm getting a null pointer exception when I try restarting the service,exception_handling
+"Quit my calendar app, fire up YouTube, and mute all notifications",workflow_automation
+the console is full of a kernel panic messages after clicking the login button,exception_handling
+find the most recent articles about recent breakthroughs in quantum computing,knowledge_retrieval
+Unmount the external drive and restart the wifi adapter,workflow_automation
+create a dashboard showing server uptime and CPU usage over the past week,reporting
+summarize revenue by region for the monthly period as a dashboard,reporting
+can you help me figure out why saving the document triggers a null reference error,exception_handling
+pull up the latest React best practices and summarize the top three articles,knowledge_retrieval
+generate an Excel spreadsheet covering task completion rates and send it to the stakeholders by end of day,reporting
+"Listen, this automated system isn't helping me at all, I absolutely must speak to a real human manager immediately.",human_escalation
+Kill my calendar app right now,workflow_automation
+I want to understand the biggest outliers -- can you run a deep query on the traffic data?,analytics
+I'm really frustrated right now. can I please talk to a human representative?,human_escalation
+can you connect me with an actual human because the automated system keeps looping me back here,human_escalation
+Talking to a bot isn't solving anything. can I please talk to a live agent?,human_escalation
+write a Node.js script that connects to the Google Calendar API,api_integration
+generate a PDF report covering customer support tickets and send it to my boss by end of day,reporting
+generate a Node.js function that authenticates with a GraphQL endpoint and retrieves open issues,api_integration
+search the web for the latest React best practices,knowledge_retrieval
+Clear the temp files immediately,workflow_automation
+the server keeps throwing a blue screen of death every time I try loading the dashboard,exception_handling
+the mobile app is frozen and won't respond,exception_handling
+look into recent breakthroughs in quantum computing for me and read me the highlights,knowledge_retrieval
+create a script to fetch open issues from the OpenAI API and log it to a file,api_integration
+put together a dashboard on revenue by region for the team,reporting
+write me a macro that pulls up Steam and pin this window on top,workflow_automation
+Log out of my account and restart the computer,workflow_automation
+"put me through to a real human being, this can't wait any longer",human_escalation
+extract the summary section from this contract and save as a spreadsheet,document_processing
+the console is full of an out of memory error messages after connecting to the database,exception_handling
+please transfer this chat to a human agent,human_escalation
+OCR this PDF document and extract each line item,document_processing
+build an integration that pulls user profile data from AWS S3 and posts them to Slack,api_integration
+"read this scanned receipt, pull out the key findings, and put it in a markdown file",document_processing
+run a deep query on revenue trends to find seasonal patterns,analytics
+find the most recent articles about the release date of the next GTA game,knowledge_retrieval
+my workflow completely crashed after saving the document,exception_handling
+"find out the latest news about the stock market, summarize the top articles, and tell me if it's a good time to invest",knowledge_retrieval
+Please open the browser and navigate to youtube.,workflow_automation
+I need to speak to someone on your support team right now,human_escalation
+Write a python script to connect to the Twitter API.,api_integration
+the database connection is frozen and won't respond,exception_handling
+summarize sales performance for the daily period as an Excel spreadsheet,reporting
+I got an index out of range error while uploading the file,exception_handling
+create a Node.js file that hits the Google Calendar API and emails me a summary,api_integration
+pull the tables out of this scanned form and format it as a single compiled PDF,document_processing
+"I don't want an ai, I want a real person because this issue has been open for over a week",human_escalation
+Clear the print queue and reboot the machine,workflow_automation
+I need to securely authenticate with the Notion API to pull down the latest commits,api_integration
+look at the customer database and visualize the return on investment using a heatmap,analytics
+can you help me figure out why connecting to the database triggers a null reference error,exception_handling
+Relaunch Teams and kill my code editor,workflow_automation
+convert all the scanned forms in my downloads folder into a JSON file,document_processing
+calculate the moving average and plot it as a scatter plot,analytics
+I want to understand seasonal patterns -- can you look at the stock prices?,analytics
+the build won't start and the logs show a stack overflow,exception_handling
+build a trendline showing conversion rates over the last six months,analytics
+"can you write an integration module in Go that connects to the Notion API, fetches upcoming calendar events, and writes it to a database",api_integration
+look up the history of the Roman Empire and bookmark the best source you find,knowledge_retrieval
+generate a quarterly report on app crash rates,reporting
+I need a monthly breakdown of error rates as a CSV file,reporting
+convert all the spreadsheets in my downloads folder into a JSON file,document_processing
+"can you write an integration module in Python that connects to the Notion API, fetches the current weather, and emails me a summary",api_integration
+the console is full of a blue screen of death messages after running the daily backup script,exception_handling
+the API call hangs indefinitely when restarting the service,exception_handling
+generate an Excel spreadsheet covering team attendance and send it to the stakeholders by end of day,reporting
+scan this handwritten note and convert the text into a text file,document_processing
+"please debug the logs, my script is throwing a connection refused error",exception_handling
+every morning I want you to open my email client and sync my notes,workflow_automation
+I want to understand which segment is growing fastest -- can you dig into the stock prices?,analytics
+please transfer this chat to someone on your support team,human_escalation
+"I'm trying to remember the best laptops under $1000, can you look it up",knowledge_retrieval
+build an integration that pulls upcoming calendar events from the Notion API and writes it to a database,api_integration
+I'm at the end of my patience. can I please talk to a manager?,human_escalation
+I need a end-of-day breakdown of task completion rates as a slide deck,reporting
+look into how photosynthesis works for me and list the pros and cons,knowledge_retrieval
+can you please get me on the line with someone on your support team because the bot keeps giving me the same unhelpful answer,human_escalation
+I'm getting a 500 internal server error when I try restarting the service,exception_handling
+create a script to fetch the current weather from the Stripe API and send a notification,api_integration
+The system just crashed and threw a null pointer exception.,exception_handling
+Resize this window to half the screen and maximize this window,workflow_automation
+"read this handwritten note, pull out the total amount due, and put it in a markdown file",document_processing
+please analyze website session data from the last 30 days and give me a breakdown of the moving average,analytics
+I want to understand the return on investment -- can you look at the marketing funnel?,analytics
+automate closing unused apps for me every day,workflow_automation
+search for the weather in Tokyo next week and summarize the top three articles,knowledge_retrieval
+I want to understand the return on investment -- can you run a deep query on app usage logs?,analytics
+"I'm at the end of my patience, please get me a human agent",human_escalation
+please analyze conversion rates from the last 30 days and give me a breakdown of which channel converts best,analytics
+"I'm trying to remember the fastest way to learn Spanish, can you look it up",knowledge_retrieval
+search for the best laptops under $1000 and open the top result in a new tab,knowledge_retrieval
+look up the weather in Tokyo next week and compare the top two options,knowledge_retrieval
+turn this spreadsheet into a JSON file and highlight every email address,document_processing
+create a Node.js file that hits the Google Calendar API and writes it to a database,api_integration
+please analyze the customer database from the past year and give me a breakdown of which channel converts best,analytics
+I want to understand the biggest outliers -- can you look at the marketing funnel?,analytics
+"I've been going in circles for an hour, please get me a human agent",human_escalation
+stop talking to me like a bot and get me a manager,human_escalation
+my workflow completely crashed after uploading the file,exception_handling
+the server is frozen and won't respond,exception_handling
+convert all the 50-page reports in my downloads folder into a single compiled PDF,document_processing
+I'm getting a null reference error when I try uploading the file,exception_handling
+can you help me figure out why compiling the code triggers an out of memory error,exception_handling
+go through this 50-page report and list out the signatures,document_processing
+please shut down the calculator app and log out of my account,workflow_automation
+can you connect me with someone on your support team because my order never arrived,human_escalation
+google the current price of bitcoin,knowledge_retrieval
+the analytics dashboard won't start and the logs show a deadlock,exception_handling
+extract the signatures from this invoice and save as a single compiled PDF,document_processing
+"can you write an integration module in Go that connects to the YouTube Data API, fetches the latest messages, and saves it to a CSV file",api_integration
+build an integration that pulls upcoming calendar events from the Slack API and emails me a summary,api_integration
+I'm getting a kernel panic when I try compiling the code,exception_handling
+"escalate this to a customer service rep, this issue has been open for over a week",human_escalation
+I need a script that handles renaming my screenshots whenever I wake up my computer,workflow_automation
+put together a PDF report on user engagement for the stakeholders,reporting
+I want to understand the return on investment -- can you crunch the numbers on app usage logs?,analytics
+Empty the recycle bin and flush the dns cache,workflow_automation
+look into the best laptops under $1000 for me and list the pros and cons,knowledge_retrieval
+create a dashboard showing customer support tickets over the past quarter,reporting
+I got a syntax error while loading the dashboard,exception_handling
+Quit Firefox right now,workflow_automation
+"I've been going in circles for an hour, please get me your human colleague",human_escalation
+I need a end-of-day breakdown of revenue by region as a slide deck,reporting
+Force quit Firefox right now,workflow_automation
+I'm getting a deadlock when I try running the analytics report,exception_handling
+"I'm trying to remember the release date of the next GTA game, can you look it up",knowledge_retrieval
+put together a CSV file on user engagement for my boss,reporting
+"Launch Zoom, then move this to my second monitor",workflow_automation
+please analyze the customer database from the past year and give me a breakdown of the biggest outliers,analytics
+"This automated system isn't helping me at all, please get me an actual human",human_escalation
+my script hangs indefinitely when uploading the file,exception_handling
+write a Python script to connect to the GitHub API and fetch user profile data,api_integration
+pull up the latest news on AI and read me the highlights,knowledge_retrieval
+extract the bullet points from this contract and save as a JSON file,document_processing
+look up top-rated Italian restaurants nearby and list the pros and cons,knowledge_retrieval
+My computer is frozen and won't respond.,exception_handling
+"can you write an integration module in Python that connects to the Spotify API, fetches the newest orders, and saves it to a CSV file",api_integration
+"can you write an integration module in TypeScript that connects to the OpenAI API, fetches the newest orders, and displays it in a dashboard",api_integration
+build a PDF report that comprehensively compares sales performance across the last month,reporting
+create a script to fetch the current stock price from the Shopify API and write it to a database,api_integration
+extract the summary section from this 50-page report and save as a single compiled PDF,document_processing
+can you find out the best noise-cancelling headphones and give me a quick overview,knowledge_retrieval
+look at the survey responses from the last quarter,analytics
+build a webhook handler in TypeScript for the Discord API that saves it to a CSV file,api_integration
+search for the latest news on AI and compare the top two options,knowledge_retrieval
+create a Python file that hits a GraphQL endpoint and logs it to a file,api_integration
+write a Python script to connect to the Twitter API and fetch upcoming calendar events,api_integration
+can you find out how to fix a leaky faucet and tell me if it's worth buying,knowledge_retrieval
+turn this scanned form into a CSV file and highlight the action items,document_processing
+go through this scanned receipt and list out each line item,document_processing
+turn this Word document into a single compiled PDF and highlight the tables,document_processing
+"please debug the logs, the API call is throwing a permission denied error",exception_handling
+can you connect me with a real human being because my refund still hasn't shown up,human_escalation
+can you please get me on the line with a customer service rep because I was overcharged on my last invoice,human_escalation
+"I'm tired of doing this by hand, please automate the process of backing up my files",workflow_automation
+forward my case to a live agent right away,human_escalation
+I need a comprehensive summary of all the dates mentioned from that scanned receipt,document_processing
+can you open Telegram for me,workflow_automation
+generate an Excel spreadsheet covering team attendance and send it to my boss by end of day,reporting
+"I'm at the end of my patience, please get me your supervisor",human_escalation
+every morning I want you to start the terminal and send my daily standup message,workflow_automation
+build a webhook handler in TypeScript for the Twitter API that sends a notification,api_integration
+"the app keeps freezing and throwing exceptions, please debug the logs",exception_handling
+generate a TypeScript function that authenticates with the Stripe API and retrieves recent tweets,api_integration
+I absolutely must speak to a live agent immediately,human_escalation
+write me a macro that launches Telegram and split my screen in half,workflow_automation
+create a JavaScript file that hits a GraphQL endpoint and saves it as a JSON file,api_integration
+scan this contract and convert the text into a markdown file,document_processing
+run a deep query on the marketing funnel from the last quarter,analytics
+create a script to fetch the current weather from AWS S3 and log it to a file,api_integration
+find the Word document on my desktop and extract the signatures,document_processing
+generate a JavaScript component that fetches data from the Discord API and displays it in a grid,api_integration
+look up how to fix a leaky faucet and list the pros and cons,knowledge_retrieval
+can you find out the population of Canada and tell me if it's worth buying,knowledge_retrieval
+"I don't want an ai, I want a manager because the automated system keeps looping me back here",human_escalation
+what does the internet say about who won the world cup in 2022?,knowledge_retrieval
+can you please get me on the line with your supervisor because nobody has responded to my last three emails,human_escalation
+the console is full of a syntax error messages after clicking the login button,exception_handling
+"please debug the logs, the pipeline is throwing a permission denied error",exception_handling
+turn this invoice into a Word document and highlight the total amount due,document_processing
+the server just crashed and threw an unhandled exception,exception_handling
+Hibernate the laptop immediately,workflow_automation
+extract the key findings from this 50-page report and save as a Word document,document_processing
+calculate which channel converts best and plot it as a heatmap,analytics
+what does the internet say about the best laptops under $1000?,knowledge_retrieval
+please kill the file explorer and kill any unresponsive processes,workflow_automation
+generate a Python function that authenticates with the Twitter API and retrieves recent tweets,api_integration
+can you find out recent breakthroughs in quantum computing and open the top result in a new tab,knowledge_retrieval
+please analyze user retention metrics from the last 30 days and give me a breakdown of the return on investment,analytics
+can you find out the latest React best practices and bookmark the best source you find,knowledge_retrieval
+the API call hangs indefinitely when connecting to the database,exception_handling
+build an integration that pulls the newest orders from the Stripe API and posts them to Slack,api_integration
+"I've been going in circles for an hour, please get me an actual human",human_escalation
+"Close Discord, start Chrome, and snap this window to the left",workflow_automation
+summarize revenue by region for the daily period as a PDF report,reporting
+"I don't want an ai, I want a manager because my account has been locked for three days",human_escalation
+I need to speak to a human agent right now,human_escalation
+every morning I want you to open the terminal and organize my downloads folder,workflow_automation
+scan this research paper and convert the text into a CSV file,document_processing
+I need a daily breakdown of sales performance as a dashboard,reporting
+look at the survey responses and visualize the moving average using a pivot table,analytics
+search for the healthiest breakfast options and give me a quick overview,knowledge_retrieval
+I'm at the end of my patience. can I please talk to a real human being?,human_escalation
+look into how photosynthesis works for me and compare the top two options,knowledge_retrieval
+scan this spreadsheet and convert the text into a single compiled PDF,document_processing
+search for the latest news on AI and read me the highlights,knowledge_retrieval
+generate a quarterly report on task completion rates,reporting
+I've been going in circles for an hour. can I please talk to a real human being?,human_escalation
+please analyze website session data from the past year and give me a breakdown of seasonal patterns,analytics
+build an integration that pulls upcoming calendar events from the Spotify API and writes it to a database,api_integration
+pull revenue trends from last week and chart the moving average as a bar chart,analytics
+look up the fastest way to learn Spanish and list the pros and cons,knowledge_retrieval
+can you please get me on the line with an actual human because I was overcharged on my last invoice,human_escalation
+the pipeline is frozen and won't respond,exception_handling
+"read the contents of the report.pdf file, extract all the tables, convert them to CSV format, and save them in the documents folder",document_processing
+scan this handwritten note and convert the text into a spreadsheet,document_processing
+I'm getting a stack overflow when I try deploying the update,exception_handling
+I need a comprehensive summary of all the key findings from that 50-page pdf document about quantum physics.,document_processing
+"Open the terminal, then minimize all my windows",workflow_automation
+please analyze app usage logs from the last 30 days and give me a breakdown of the biggest outliers,analytics
+pull up the release date of the next GTA game and tell me if it's worth buying,knowledge_retrieval
+generate a quarterly report on customer support tickets,reporting
+turn this meeting transcript into a JSON file and highlight all the dates mentioned,document_processing
+look into the best beginner guitar for under $300 for me and list the pros and cons,knowledge_retrieval
+set up a routine that boots up Chrome every time I plug in my monitor,workflow_automation
+generate a CSV file covering system usage and send it to the team by end of day,reporting
+can you relaunch my IDE for me,workflow_automation
+please shut down Instagram and unmount the external drive,workflow_automation
+find the PDF document on my desktop and extract each line item,document_processing
+"read this scanned form, pull out every phone number, and put it in a spreadsheet",document_processing
+set up a routine that pulls up Slack every time the workday starts,workflow_automation
+what does the internet say about how photosynthesis works?,knowledge_retrieval
+look at the stock prices and visualize which channel converts best using a correlation matrix,analytics
+convert all the scanned receipts in my downloads folder into a spreadsheet,document_processing
+pull every email address out of this invoice and format it as a Word document,document_processing
+scan this Word document and convert the text into a text file,document_processing
+put together an Excel spreadsheet on task completion rates for my boss,reporting
+Please analyze the user retention metrics from the last quarter and give me a detailed breakdown of where we lost the most traffic.,analytics
+the app just crashed and threw a syntax error,exception_handling
+Fire up Notepad and kill the calculator app,workflow_automation
+crunch the numbers on historical sales data from last week,analytics
+look up reviews of the new iPhone and bookmark the best source you find,knowledge_retrieval
+I need a comprehensive summary of every phone number from that Word document,document_processing
+the API call won't start and the logs show a 500 internal server error,exception_handling
+put together an Excel spreadsheet on system usage for my boss,reporting
+go through this contract and list out the key findings,document_processing
+analyze the traffic data to find which segment is growing fastest,analytics
+the build keeps throwing a timeout error every time I try restarting the service,exception_handling
+automate this process,workflow_automation
+put together a CSV file on error rates for my boss,reporting
+turn this contract into a spreadsheet and highlight the key findings,document_processing
+"Exit out of Photoshop, open Instagram, and split my screen in half",workflow_automation
+find the scanned receipt on my desktop and extract every email address,document_processing
+find the most recent articles about the weather in Tokyo next week,knowledge_retrieval
+what does the internet say about the healthiest breakfast options?,knowledge_retrieval
+I need to speak to a real person right now.,human_escalation
+"I'm tired of doing this by hand, please automate the process of closing unused apps",workflow_automation
+search the web for who won the world cup in 2022,knowledge_retrieval
+the API call keeps throwing a 500 internal server error every time I try restarting the service,exception_handling
+find the most recent articles about the current price of bitcoin,knowledge_retrieval
+create a script to fetch yesterday's transaction logs from a GraphQL endpoint and post them to Slack,api_integration
+"I'm tired of doing this by hand, please automate the process of compressing old project folders",workflow_automation
+the database connection keeps throwing a segmentation fault every time I try saving the document,exception_handling
+write a Node.js script to connect to the Notion API and fetch recent tweets,api_integration
+generate a Go function that authenticates with the GitHub API and retrieves user profile data,api_integration
+OCR this Word document and extract the bullet points,document_processing
+look into recent breakthroughs in quantum computing for me and compare the top two options,knowledge_retrieval
+write a JavaScript script that connects to AWS S3,api_integration
+build a webhook handler in Python for the Spotify API that displays it in a dashboard,api_integration
+generate a TypeScript function that authenticates with a GraphQL endpoint and retrieves open issues,api_integration
+the backend service hangs indefinitely when connecting to the database,exception_handling
+build a dashboard that comprehensively compares app crash rates across the last quarter,reporting
+"escalate this to an actual human, this issue has been open for over a week",human_escalation
+create a Node.js file that hits the Slack API and displays it in a dashboard,api_integration
+I need a weekly breakdown of team attendance as a dashboard,reporting
+build a comprehensive dashboard report showing the system health metrics from the past week,reporting
+look into the fastest way to learn Spanish for me and compare the top two options,knowledge_retrieval
+can you please get me on the line with your supervisor because I was overcharged on my last invoice,human_escalation
+compile the website traffic data into a dashboard and email it to the team,reporting
+why does the app keep throwing a permission denied error?,exception_handling
+extract every phone number from this scanned receipt and save as a spreadsheet,document_processing
+look into reviews of the new iPhone for me and read me the highlights,knowledge_retrieval
+what does the internet say about top-rated Italian restaurants nearby?,knowledge_retrieval
+I'm getting a null reference error when I try connecting to the database,exception_handling
+summarize website traffic for the daily period as a slide deck,reporting
+Start Excel and force quit the terminal,workflow_automation
+put together a slide deck on website traffic for the team,reporting
+look into reviews of the new iPhone for me and give me a quick overview,knowledge_retrieval
+the server keeps throwing an unhandled exception every time I try deploying the update,exception_handling
+create a script to fetch the latest pull requests from the Slack API and post them to Slack,api_integration
+build an Excel spreadsheet that comprehensively compares revenue by region across the last quarter,reporting
+look at historical sales data to find which segment is growing fastest,analytics
+"I'm trying to remember the name of that actor who played the villain in the latest James Bond movie, can you look it up?",knowledge_retrieval
+I need a daily breakdown of team attendance as a slide deck,reporting
+"I'm tired of doing this manually, please write an automation sequence to click through this entire form for me.",workflow_automation
+I've been going in circles for an hour. can I please talk to a human agent?,human_escalation
+"I'm tired of doing this by hand, please automate the process of organizing my downloads folder",workflow_automation
+look into who won the world cup in 2022 for me and bookmark the best source you find,knowledge_retrieval
+"can you write an integration module in Python that connects to the YouTube Data API, fetches my playlist data, and sends a notification",api_integration
+set up a routine that opens the PDF reader every time the workday starts,workflow_automation
+run my morning script,workflow_automation
+build a webhook handler in Python for the OpenAI API that emails me a summary,api_integration
+can you find out the history of the Roman Empire and open the top result in a new tab,knowledge_retrieval
+build a bar chart showing churn data over the past year,analytics
+"please debug the logs, my script is throwing a 500 internal server error",exception_handling
+can you find out the release date of the next GTA game and summarize the top three articles,knowledge_retrieval
+the login page won't start and the logs show a segmentation fault,exception_handling
+pull revenue trends from the last 30 days and chart where we lost the most users as a heatmap,analytics
+I need a comprehensive summary of the key findings from that scanned form,document_processing
+"read this invoice, pull out the executive summary, and put it in a JSON file",document_processing
+can you help me figure out why compiling the code triggers a syntax error,exception_handling
+put together a CSV file on server uptime and CPU usage for my manager,reporting
+the database connection won't start and the logs show a fatal exception,exception_handling
+look into reviews of the new iPhone for me and list the pros and cons,knowledge_retrieval
+please analyze the marketing funnel from the past year and give me a breakdown of the return on investment,analytics
+can you help me figure out why running the daily backup script triggers a syntax error,exception_handling
+generate a dashboard covering revenue by region and send it to my manager by end of day,reporting
+find the most recent articles about the fastest way to learn Spanish,knowledge_retrieval
+find the most recent articles about how photosynthesis works,knowledge_retrieval
+what does the internet say about the latest news on AI?,knowledge_retrieval
+"put me through to your supervisor, this can't wait any longer",human_escalation
+put together a slide deck on server uptime and CPU usage for my boss,reporting
+summarize task completion rates for the daily period as a dashboard,reporting
+pull up the best noise-cancelling headphones and read me the highlights,knowledge_retrieval
+look at conversion rates and visualize the churn rate using a trendline,analytics
+"I don't want an ai, I want a manager because my order never arrived",human_escalation
+generate a Python function that authenticates with a GraphQL endpoint and retrieves the current stock price,api_integration
+"I've been going in circles for an hour, please get me a customer service rep",human_escalation
+find the lease agreement on my desktop and extract the key findings,document_processing
+scan this scanned form and convert the text into a markdown file,document_processing
+look into the weather in Tokyo next week for me and summarize the top three articles,knowledge_retrieval
+"I'm at the end of my patience, please get me an actual human",human_escalation
+the build is frozen and won't respond,exception_handling
+look at revenue trends and visualize the return on investment using a bar chart,analytics
+"escalate this to a customer service rep, the bot keeps giving me the same unhelpful answer",human_escalation
+build a pivot table showing the marketing funnel over the past year,analytics
+"I don't want an ai, I want a real human being because the bot keeps giving me the same unhelpful answer",human_escalation
+"Please scan this blurry image of a grocery receipt, extract every single item listed, and format it as a text file.",document_processing
+compile the customer support tickets data into a PDF report and email it to the team,reporting
+dig through the web and find me info on the release date of the next GTA game,knowledge_retrieval
+"I am very frustrated, please transfer this chat to a human operator right this second",human_escalation
+I absolutely must speak to an actual human immediately,human_escalation
+find the contract on my desktop and extract every email address,document_processing
+search for how to fix a leaky faucet and give me a quick overview,knowledge_retrieval
+"please debug the logs, the app is throwing a stack overflow",exception_handling
+I need a script that handles sending my daily standup message whenever I wake up my computer,workflow_automation
+write a Go script to connect to the Spotify API and fetch user profile data,api_integration
+can you connect me with your supervisor because the automated system keeps looping me back here,human_escalation
+look at the marketing funnel and visualize where we lost the most users using a heatmap,analytics
+the database connection won't start and the logs show a blue screen of death,exception_handling
+generate a PDF report covering task completion rates and send it to my manager by end of day,reporting
+the build won't start and the logs show a 404 not found error,exception_handling
+I need a comprehensive summary of every phone number from that handwritten note,document_processing
+pull up how to fix a leaky faucet and compare the top two options,knowledge_retrieval
+run a deep analytics query on the marketing funnel to find which channel converts best,analytics
+forward my case to someone on your support team right away,human_escalation
+"Hey Jarvis, can you set up a routine that relaunches Notepad as soon as I wake up my computer?",workflow_automation
+build a dashboard that comprehensively compares sales performance across the last quarter,reporting
+I got a permission denied error while restarting the service,exception_handling
+"put me through to an actual human, this can't wait any longer",human_escalation
+"I'm trying to remember the best beginner guitar for under $300, can you look it up",knowledge_retrieval
+pull up recent breakthroughs in quantum computing and read me the highlights,knowledge_retrieval
+go through this scanned form and list out the bullet points,document_processing
+Arrange my windows side by side and move this to my second monitor,workflow_automation
+set up a routine that boots up Slack every time I connect to wifi,workflow_automation
+pull historical sales data from the past year and chart the biggest outliers as a pivot table,analytics
+"read this Word document, pull out the action items, and put it in a text file",document_processing
+"I don't want an ai, I want your human colleague because I can't reset my password no matter what I try",human_escalation
+why does my python program keep throwing a segmentation fault?,exception_handling
+automate renaming my screenshots for me every day,workflow_automation
+I need a comprehensive summary of the tables from that PDF document,document_processing
+calculate seasonal patterns and plot it as a pivot table,analytics
+"escalate this to a customer service rep, my refund still hasn't shown up",human_escalation
+generate a quarterly report on error rates,reporting
+can you connect me with your supervisor because my refund still hasn't shown up,human_escalation
+build a webhook handler in TypeScript for the Stripe API that posts them to Slack,api_integration
+run a deep query on historical sales data to find the biggest outliers,analytics
+I'm getting a deadlock when I try saving the document,exception_handling
+"I'm trying to remember top-rated Italian restaurants nearby, can you look it up",knowledge_retrieval
+build a webhook handler in TypeScript for a GraphQL endpoint that logs it to a file,api_integration
+Analyze the traffic data from the last 30 days.,analytics
+can you find out the best laptops under $1000 and open the top result in a new tab,knowledge_retrieval
+create a dashboard showing error rates over the past quarter,reporting
+I need a end-of-day breakdown of sales performance as an Excel spreadsheet,reporting
+"Fire up Notepad, then maximize this window",workflow_automation
+generate a slide deck covering error rates and send it to the whole department by end of day,reporting
+why does my python program keep throwing an unhandled exception?,exception_handling
+crunch the numbers on website session data to find which channel converts best,analytics
+the server won't start and the logs show a stack overflow,exception_handling
+I need a comprehensive summary of the signatures from that handwritten note,document_processing
+scan this lease agreement and convert the text into a text file,document_processing
+I got an index out of range error while deploying the update,exception_handling
+"can you write an integration module in Python that connects to the Shopify API, fetches recent tweets, and logs it to a file",api_integration
+"Hey Jarvis, can you set up a routine that starts my calendar app as soon as I plug in my monitor?",workflow_automation
+go through this PDF document and list out all the dates mentioned,document_processing
+stop talking to me like a bot and get me your human colleague,human_escalation
+please analyze the marketing funnel from last week and give me a breakdown of the moving average,analytics
+"can you write an integration module in Node.js that connects to the Discord API, fetches upcoming calendar events, and writes it to a database",api_integration
+This is incredibly frustrating. can I please talk to someone on your support team?,human_escalation
+extract every phone number from this research paper and save as a markdown file,document_processing
+"Open Netflix, then mirror my display",workflow_automation
+please analyze app usage logs from the past year and give me a breakdown of the biggest outliers,analytics
+I absolutely must speak to your human colleague immediately,human_escalation
+I'm getting a 500 internal server error when I try submitting the form,exception_handling
+run a deep analytics query on the survey responses to find where we lost the most users,analytics
+"I don't want an ai, I want a live agent because the bot keeps giving me the same unhelpful answer",human_escalation
+compile the server uptime and CPU usage data into a CSV file and email it to the team,reporting
+search the web for recent breakthroughs in quantum computing,knowledge_retrieval
+can you connect me with your human colleague because this issue has been open for over a week,human_escalation
+can you open my code editor for me,workflow_automation
+OCR this research paper and extract the summary section,document_processing
+search for recent breakthroughs in quantum computing and tell me if it's worth buying,knowledge_retrieval
+"can you write an integration module in JavaScript that connects to the OpenWeather API, fetches my playlist data, and posts them to Slack",api_integration
+pull the survey responses from the last six months and chart the return on investment as a correlation matrix,analytics
+analyze the customer database from the last 30 days,analytics
+write a Go script that connects to the OpenWeather API,api_integration
+search for top-rated Italian restaurants nearby and bookmark the best source you find,knowledge_retrieval
+create a dashboard showing error rates over the past month,reporting
+Switch to dark mode and close every tab except this one,workflow_automation
+find the most recent articles about the best laptops under $1000,knowledge_retrieval
+create a file named x.py and write a code for fibonacci series in it and save it in downloads path,api_integration
+"This is incredibly frustrating, please get me a real person",human_escalation
+convert all the resumes in my downloads folder into a CSV file,document_processing
+scan this meeting transcript and convert the text into a single compiled PDF,document_processing
+create a Node.js file that hits the Stripe API and saves it as a JSON file,api_integration
+look into the latest React best practices for me and bookmark the best source you find,knowledge_retrieval
+generate a quarterly report on sales performance,reporting
+can you open YouTube for me,workflow_automation
+Search the web for the latest news on AI.,knowledge_retrieval
+the automation workflow hangs indefinitely when restarting the service,exception_handling
+"escalate this to a customer service rep, I was overcharged on my last invoice",human_escalation
+pull user retention metrics from the last 30 days and chart the biggest outliers as a heatmap,analytics
+what does the internet say about the current price of bitcoin?,knowledge_retrieval
+write a JavaScript script to connect to AWS S3 and fetch recent tweets,api_integration
+can you fire up Steam for me,workflow_automation
+create a Python file that hits the OpenWeather API and displays it in a dashboard,api_integration
+write a Go script that connects to the Shopify API,api_integration
+I need a comprehensive summary of each line item from that contract,document_processing
+calculate which channel converts best and plot it as a pivot table,analytics
+summarize user engagement for the monthly period as a CSV file,reporting
+This is incredibly frustrating. can I please talk to a customer service rep?,human_escalation
+please kill Notepad and hibernate the laptop,workflow_automation
+build a slide deck that comprehensively compares website traffic across the last year,reporting
+"put me through to a live agent, this can't wait any longer",human_escalation
+"Exit out of Slack, start Slack, and switch to dark mode",workflow_automation
+put together a PDF report on task completion rates for the team,reporting
+I want to understand the return on investment -- can you crunch the numbers on user retention metrics?,analytics
+the mobile app hangs indefinitely when loading the dashboard,exception_handling
+I absolutely must speak to a customer service rep immediately,human_escalation
+find the most recent articles about the best beginner guitar for under $300,knowledge_retrieval
+stop talking to me like a bot and get me a real person on the phone,human_escalation
+generate a CSV file covering website traffic and send it to the stakeholders by end of day,reporting
+can you help me figure out why calling the API triggers an index out of range error,exception_handling
+"escalate this to a manager, I can't reset my password no matter what I try",human_escalation
+"Hey Jarvis, can you set up a routine that pulls up Instagram as soon as I connect to wifi?",workflow_automation
+can you please get me on the line with your human colleague because nobody has responded to my last three emails,human_escalation
+my python program won't start and the logs show a kernel panic,exception_handling
+create a dashboard showing user engagement over the past week,reporting
+dig through the web and find me info on the latest news on AI,knowledge_retrieval
+can you connect me with a real person because my account has been locked for three days,human_escalation
+what does the internet say about the best noise-cancelling headphones?,knowledge_retrieval
+crunch the numbers on the survey responses to find seasonal patterns,analytics
+summarize this scanned form for me,document_processing
+I need a comprehensive summary of every phone number from that 50-page report,document_processing
+pull up the history of the Roman Empire and tell me if it's worth buying,knowledge_retrieval
+"I don't want an ai, I want an actual human because the bot keeps giving me the same unhelpful answer",human_escalation
+I want to understand the return on investment -- can you look at website session data?,analytics
+I'm getting a timeout error when I try deploying the update,exception_handling
+generate a CSV file covering system usage and send it to the stakeholders by end of day,reporting
+can you please get me on the line with someone on your support team because nobody has responded to my last three emails,human_escalation
+create a weekly summary of server uptime and CPU usage and export it as a dashboard,reporting
+OCR this spreadsheet and extract the key findings,document_processing
+compile the server uptime and CPU usage data into an Excel spreadsheet and email it to my boss,reporting
+the database connection won't start and the logs show a stack overflow,exception_handling
+generate a weekly report on website traffic,reporting
+generate a quarterly report on user engagement,reporting
+run a deep analytics query on historical sales data to find the return on investment,analytics
+look into the release date of the next GTA game for me and read me the highlights,knowledge_retrieval
+find the spreadsheet on my desktop and extract the signatures,document_processing
+turn this handwritten note into a markdown file and highlight the tables,document_processing
+generate a JavaScript component that fetches data from the Notion API and displays it in a grid,api_integration
+go through this lease agreement and list out each line item,document_processing
+generate a weekly report on team attendance,reporting
+I need to speak to a human representative right now,human_escalation
+create a monthly summary of user engagement and export it as a slide deck,reporting
+run a deep query on website session data from the past year,analytics
+convert all the PDF documents in my downloads folder into a Word document,document_processing
+I got a 500 internal server error while submitting the form,exception_handling
+calculate seasonal patterns and plot it as a bar chart,analytics
+can you connect me with a live agent because my account has been locked for three days,human_escalation
+pull user retention metrics from the last 30 days and chart the biggest outliers as a correlation matrix,analytics
+why does my python program keep throwing a permission denied error?,exception_handling
+run a deep analytics query on the stock prices to find which channel converts best,analytics
+dig through the web and find me info on how to fix a leaky faucet,knowledge_retrieval
+write me a macro that relaunches Chrome and move this to my second monitor,workflow_automation
+summarize server uptime and CPU usage for the end-of-day period as a slide deck,reporting
+can you connect me with a real person because this issue has been open for over a week,human_escalation
+generate a Node.js component that fetches data from the Discord API and displays it in a grid,api_integration
+open VS code and create a new typescript file for an express server that connects to a mongodb database,api_integration
+pull up the population of Canada and bookmark the best source you find,knowledge_retrieval
+the database connection keeps throwing an unhandled exception every time I try calling the API,exception_handling
+generate a JavaScript component that fetches data from the OpenWeather API and displays it in a grid,api_integration
+scan this lease agreement and convert the text into a CSV file,document_processing
+pull up the latest news on AI and tell me if it's worth buying,knowledge_retrieval
+I'm really frustrated right now. can I please talk to a human agent?,human_escalation
+build an integration that pulls the latest pull requests from the OpenWeather API and displays it in a dashboard,api_integration
+please analyze user retention metrics from last week and give me a breakdown of the moving average,analytics
+extract every phone number from this 50-page report and save as a JSON file,document_processing
+"I don't want an ai, I want a human representative because I was overcharged on my last invoice",human_escalation
+Restart the wifi adapter immediately,workflow_automation
+Mute all notifications and pin this window on top,workflow_automation
+build an integration that pulls the current weather from the OpenAI API and emails me a summary,api_integration
+I need to securely authenticate with the YouTube Data API to pull down the latest messages,api_integration
+create a daily summary of revenue by region and export it as a PDF report,reporting
+"read this 50-page report, pull out each line item, and put it in a text file",document_processing
+generate a weekly report on sales performance,reporting
+summarize error rates for the end-of-day period as a dashboard,reporting
+I need a script that handles renaming my screenshots whenever I open my ide,workflow_automation
+my script just crashed and threw a blue screen of death,exception_handling
+OCR this PDF document and extract every email address,document_processing
+I got a timeout error while connecting to the database,exception_handling
+why does the app keep throwing a stack overflow?,exception_handling
+I want to understand which segment is growing fastest -- can you look at the survey responses?,analytics
+please transfer this chat to an actual human,human_escalation
+Summarize this PDF document for me.,document_processing
+run a deep query on the marketing funnel from the past year,analytics
+generate a PDF report covering website traffic and send it to my boss by end of day,reporting
+"read this invoice, pull out the bullet points, and put it in a single compiled PDF",document_processing
+"Close Firefox, start Photoshop, and minimize all my windows",workflow_automation
+go through this Word document and list out the bullet points,document_processing
+summarize system usage for the quarterly period as an Excel spreadsheet,reporting
+"can you write an integration module in Python that connects to the Shopify API, fetches open issues, and emails me a summary",api_integration
+calculate the biggest outliers and plot it as a line graph,analytics
+Empty the recycle bin and unmount the external drive,workflow_automation
+please transfer this chat to a manager,human_escalation
+the app won't start and the logs show a 500 internal server error,exception_handling
+This automated system isn't helping me at all. can I please talk to your supervisor?,human_escalation
+please analyze app usage logs from last week and give me a breakdown of the biggest outliers,analytics
+can you help me figure out why calling the API triggers a blue screen of death,exception_handling
+create a quarterly summary of app crash rates and export it as a PDF report,reporting
+forward my case to your human colleague right away,human_escalation
+"I don't want an ai, I want a real person because my account has been locked for three days",human_escalation
+please analyze conversion rates from the last 30 days and give me a breakdown of where we lost the most users,analytics
+look into the weather in Tokyo next week for me and open the top result in a new tab,knowledge_retrieval
+write a Python script to connect to a GraphQL endpoint and fetch user profile data,api_integration
+OCR this research paper and extract the tables,document_processing
+turn this invoice into a CSV file and highlight the tables,document_processing
+build a PDF report that comprehensively compares team attendance across the last year,reporting
+write me a macro that opens the music player and maximize this window,workflow_automation
+every morning I want you to launch my calendar app and rename my screenshots,workflow_automation
+why does the server keep throwing a stack overflow?,exception_handling
+compile the system usage data into a PDF report and email it to the whole department,reporting
+the build won't start and the logs show an index out of range error,exception_handling
+can you find out the population of Canada and summarize the top three articles,knowledge_retrieval
+look at the customer database and visualize the biggest outliers using a correlation matrix,analytics
+find the handwritten note on my desktop and extract every phone number,document_processing
+Lock the screen and hibernate the laptop,workflow_automation
+"can you write an integration module in Node.js that connects to the Shopify API, fetches open issues, and saves it as a JSON file",api_integration
+the login page is frozen and won't respond,exception_handling
+"Hey Jarvis, can you set up a routine that opens Telegram as soon as I plug in my monitor?",workflow_automation
+build a slide deck that comprehensively compares server uptime and CPU usage across the last year,reporting
+search for the latest React best practices and open the top result in a new tab,knowledge_retrieval
+please analyze user retention metrics from the past year and give me a breakdown of the biggest outliers,analytics
+look at revenue trends and visualize the return on investment using a line graph,analytics
+create a weekly summary of revenue by region and export it as a CSV file,reporting
+pull up the history of the Roman Empire and open the top result in a new tab,knowledge_retrieval
+"read this PDF document, pull out every phone number, and put it in a single compiled PDF",document_processing
+Close the browser right now,workflow_automation
+forward my case to a real person right away,human_escalation
+generate a TypeScript function that authenticates with the Shopify API and retrieves the latest messages,api_integration
+search for reviews of the new iPhone and tell me if it's worth buying,knowledge_retrieval
+pull up the history of the Roman Empire and list the pros and cons,knowledge_retrieval
+pull each line item out of this invoice and format it as a JSON file,document_processing
+Minimize all my windows and minimize all my windows,workflow_automation
+write me a macro that starts Spotify and close every tab except this one,workflow_automation
+forward my case to a manager right away,human_escalation
+run a deep query on the traffic data to find where we lost the most users,analytics
+compile the app crash rates data into a slide deck and email it to the stakeholders,reporting
+pull all the dates mentioned out of this resume and format it as a text file,document_processing
+forward my case to a customer service rep right away,human_escalation
+set up a routine that boots up Telegram every time it hits 9am,workflow_automation
+the automation workflow keeps throwing an index out of range error every time I try compiling the code,exception_handling
+can you connect me with a real human being because this issue has been open for over a week,human_escalation
+"Launch Slack, then maximize this window",workflow_automation
+build an integration that pulls the current stock price from the OpenWeather API and writes it to a database,api_integration
+create a script to fetch the current weather from the Shopify API and send a notification,api_integration
+Maximize this window and disable notifications for an hour,workflow_automation
+every morning I want you to fire up my code editor and compress old project folders,workflow_automation
+write me a macro that fires up Discord and minimize all my windows,workflow_automation
+run a deep analytics query on churn data to find which segment is growing fastest,analytics
+create a JavaScript file that hits the OpenWeather API and posts them to Slack,api_integration
+the mobile app keeps throwing a segmentation fault every time I try restarting the service,exception_handling
+please analyze website session data from the last 30 days and give me a breakdown of which segment is growing fastest,analytics
+can you connect me with your human colleague because my account has been locked for three days,human_escalation
+I need a comprehensive summary of the tables from that Word document,document_processing
+OCR this lease agreement and extract the bullet points,document_processing
+build a pivot table showing historical sales data over the last quarter,analytics
+write a JavaScript script that connects to the Notion API,api_integration
+build a heatmap showing the stock prices over last week,analytics
+"I'm really frustrated right now, please get me your supervisor",human_escalation
+summarize customer support tickets for the weekly period as a PDF report,reporting
+OCR this spreadsheet and extract the signatures,document_processing
+generate a dashboard covering error rates and send it to my boss by end of day,reporting
+compile the task completion rates data into a CSV file and email it to the whole department,reporting
+my workflow completely crashed after running the analytics report,exception_handling
+dig through the web and find me info on top-rated Italian restaurants nearby,knowledge_retrieval
+Fire up Zoom and shut down my code editor,workflow_automation
+"I don't want an ai, I want a live agent because I can't reset my password no matter what I try",human_escalation
+set up a routine that relaunches Notepad every time I log in,workflow_automation
+please quit OneNote and hibernate the laptop,workflow_automation
+run a deep analytics query on the customer database to find the churn rate,analytics
+generate a TypeScript component that fetches data from the Notion API and displays it in a grid,api_integration
+I've been going in circles for an hour. can I please talk to your supervisor?,human_escalation
+build a dashboard that comprehensively compares website traffic across the last year,reporting
+generate a react component that fetches data from a GraphQL endpoint and displays it in a grid,api_integration
+please analyze website session data from the last six months and give me a breakdown of which channel converts best,analytics
+write a JavaScript script that connects to the OpenWeather API,api_integration
+"Hey Jarvis, can you set up a routine that opens my code editor as soon as I wake up my computer?",workflow_automation
+search for top-rated Italian restaurants nearby and list the pros and cons,knowledge_retrieval
+pull all the dates mentioned out of this 50-page report and format it as a markdown file,document_processing
+"escalate this to a human agent, my refund still hasn't shown up",human_escalation
+I want to understand where we lost the most users -- can you look at historical sales data?,analytics
+escalate this,human_escalation
+the build keeps throwing a segmentation fault every time I try running the analytics report,exception_handling
+"This is incredibly frustrating, please get me a real human being",human_escalation
+I want to understand seasonal patterns -- can you crunch the numbers on the traffic data?,analytics
+"I don't want an ai, I want a human representative because this issue has been open for over a week",human_escalation
+look into top-rated Italian restaurants nearby for me and tell me if it's worth buying,knowledge_retrieval
+build a webhook handler in TypeScript for the Stripe API that saves it as a JSON file,api_integration
+compile the app crash rates data into an Excel spreadsheet and email it to my manager,reporting
+the console is full of a timeout error messages after compiling the code,exception_handling
+pull every email address out of this scanned receipt and format it as a Word document,document_processing
+write a TypeScript script that connects to the Twitter API,api_integration
+Start Slack and shut down YouTube,workflow_automation
+analyze user retention metrics to find the churn rate,analytics
+go through this scanned form and list out the total amount due,document_processing
+generate a end-of-day report on team attendance,reporting
+pull up the fastest way to learn Spanish and bookmark the best source you find,knowledge_retrieval
+build a webhook handler in Node.js for the Stripe API that posts them to Slack,api_integration
+OCR this contract and extract the key findings,document_processing
+the app just crashed and threw a segmentation fault,exception_handling
+build a scatter plot showing user retention metrics over the past year,analytics
+OCR this PDF document and extract the tables,document_processing
+can you pull up OneNote for me,workflow_automation
+the console is full of a syntax error messages after calling the API,exception_handling
+the pipeline just crashed and threw a deadlock,exception_handling
+write a TypeScript script to connect to the Shopify API and fetch the latest commits,api_integration
+"read this scanned form, pull out all the dates mentioned, and put it in a markdown file",document_processing
+Move this to my second monitor and snap this window to the left,workflow_automation
+dig through the web and find me info on the best beginner guitar for under $300,knowledge_retrieval
+Quit the music player right now,workflow_automation
+search for the latest React best practices and bookmark the best source you find,knowledge_retrieval
+create a script to fetch the newest orders from the OpenAI API and log it to a file,api_integration
+run a deep query on conversion rates from the past year,analytics
+write a TypeScript script that connects to the Google Calendar API,api_integration
+my python program keeps throwing an index out of range error every time I try running the daily backup script,exception_handling
+please kill Spotify and disable startup programs,workflow_automation
+I need to securely authenticate with the YouTube Data API to pull down user profile data,api_integration
+pull revenue trends from this fiscal year and chart where we lost the most users as a line graph,analytics
+I'm really frustrated right now. can I please talk to someone on your support team?,human_escalation
+build a line graph showing revenue trends over the last six months,analytics
+can you pull up Telegram for me,workflow_automation
+build an integration that pulls my playlist data from the YouTube Data API and displays it in a dashboard,api_integration
+I need to speak to a manager right now,human_escalation
+google the release date of the next GTA game,knowledge_retrieval
+"please debug the logs, the mobile app is throwing a 404 not found error",exception_handling
+search for the best noise-cancelling headphones and list the pros and cons,knowledge_retrieval
+"I'm tired of doing this by hand, please automate the process of renaming my screenshots",workflow_automation
+can you please get me on the line with a human agent because my account has been locked for three days,human_escalation
+turn this lease agreement into a text file and highlight every phone number,document_processing
+find the most recent articles about top-rated Italian restaurants nearby,knowledge_retrieval
+every morning I want you to relaunch the terminal and rename my screenshots,workflow_automation
+my python program just crashed and threw a null pointer exception,exception_handling
+summarize app crash rates for the quarterly period as an Excel spreadsheet,reporting
+can you relaunch Teams for me,workflow_automation
+generate a slide deck covering revenue by region and send it to my boss by end of day,reporting
+summarize customer support tickets for the daily period as a CSV file,reporting
+summarize this scanned receipt for me,document_processing
+I need a script that handles compressing old project folders whenever I log in,workflow_automation
+I need to speak to a real person right now,human_escalation
+look at website session data and visualize seasonal patterns using a scatter plot,analytics
+create a script to fetch yesterday's transaction logs from the Shopify API and log it to a file,api_integration
+can you pull up YouTube for me,workflow_automation
+create a script to fetch the latest pull requests from AWS S3 and email me a summary,api_integration
+I need a script that handles archiving last month's files whenever the workday starts,workflow_automation
+I absolutely must speak to your supervisor immediately,human_escalation
+"I'm trying to remember who won the world cup in 2022, can you look it up",knowledge_retrieval
+search the web for the latest news on AI,knowledge_retrieval
+compile the sales performance data into a slide deck and email it to the stakeholders,reporting
+dig into the marketing funnel from the last 30 days,analytics
+the backend service hangs indefinitely when running the daily backup script,exception_handling
+can you connect me with a live agent because I was overcharged on my last invoice,human_escalation
+Unmount the external drive immediately,workflow_automation
+the login page just crashed and threw a null pointer exception,exception_handling
+can you find out the fastest way to learn Spanish and summarize the top three articles,knowledge_retrieval
+generate a Python component that fetches data from the Slack API and displays it in a grid,api_integration
+create a TypeScript file that hits the YouTube Data API and saves it as a JSON file,api_integration
+can you connect me with a real human being because I can't reset my password no matter what I try,human_escalation
+find the most recent articles about who won the world cup in 2022,knowledge_retrieval
+search the web for how photosynthesis works,knowledge_retrieval
+"read this spreadsheet, pull out each line item, and put it in a text file",document_processing
+create a Go file that hits the Spotify API and displays it in a dashboard,api_integration
+generate a daily report on customer support tickets,reporting
+"read this PDF document, pull out the signatures, and put it in a markdown file",document_processing
+"This automated system isn't helping me at all, please get me your human colleague",human_escalation
+summarize this contract for me,document_processing
+convert all the Word documents in my downloads folder into a Word document,document_processing
+create a daily summary of customer support tickets and export it as a slide deck,reporting
+"restart the application, close browser and open instagram",workflow_automation
+build a heatmap showing revenue trends over last week,analytics
+build a scatter plot showing the survey responses over this fiscal year,analytics
+write a TypeScript script that connects to the YouTube Data API,api_integration
+write me a macro that opens the calculator app and arrange my windows side by side,workflow_automation
+build a webhook handler in Python for the GitHub API that logs it to a file,api_integration
+build a webhook handler in Python for the Twitter API that writes it to a database,api_integration
+"Fire up my email client, then mute all notifications",workflow_automation
+summarize user engagement for the monthly period as a PDF report,reporting
+set up a routine that starts Word every time I log in,workflow_automation
+"please debug the logs, the database connection is throwing a 404 not found error",exception_handling
+generate a TypeScript component that fetches data from the Discord API and displays it in a grid,api_integration
+find the most recent articles about how to fix a leaky faucet,knowledge_retrieval
+search the web for the best machine learning courses and open the top three links in new tabs,knowledge_retrieval
+"I'm trying to remember the current price of bitcoin, can you look it up",knowledge_retrieval
+what does the internet say about the population of Canada?,knowledge_retrieval
+Generate a daily system usage report.,reporting
+dig through the web and find me info on the fastest way to learn Spanish,knowledge_retrieval
+can you find out who won the world cup in 2022 and tell me if it's worth buying,knowledge_retrieval
+google the fastest way to learn Spanish,knowledge_retrieval
+I want to understand which channel converts best -- can you look at historical sales data?,analytics
+Shut down the system immediately,workflow_automation
+set up a routine that fires up Netflix every time it hits 9am,workflow_automation
+I got a null reference error while restarting the service,exception_handling
+the database connection just crashed and threw a deadlock,exception_handling
+I need to securely authenticate with the YouTube Data API to pull down the newest orders,api_integration
+create a dashboard showing website traffic over the past month,reporting
+set up a routine that pulls up OneNote every time I wake up my computer,workflow_automation
+create a quarterly summary of user engagement and export it as a CSV file,reporting
+"Relaunch YouTube, then mirror my display",workflow_automation
+build an integration that pulls the current stock price from the Notion API and emails me a summary,api_integration
+write a Python script to connect to the GitHub API and fetch my playlist data,api_integration
+google the best beginner guitar for under $300,knowledge_retrieval
+"I'm at the end of my patience, please get me a customer service rep",human_escalation
+can you connect me with an actual human because I can't reset my password no matter what I try,human_escalation
+summarize this 50-page report for me,document_processing
+find the research paper on my desktop and extract the action items,document_processing
+turn this resume into a single compiled PDF and highlight the key findings,document_processing
+Empty the recycle bin and log out of my account,workflow_automation
+create a quarterly summary of system usage and export it as a PDF report,reporting
+This automated system isn't helping me at all. can I please talk to an actual human?,human_escalation
+generate a dashboard covering system usage and send it to my boss by end of day,reporting
+please analyze the traffic data from the past year and give me a breakdown of the biggest outliers,analytics
+"can you write an integration module in Go that connects to AWS S3, fetches open issues, and writes it to a database",api_integration
+"I don't want an ai, I want a human agent because I can't reset my password no matter what I try",human_escalation
+look at app usage logs from the last 30 days,analytics
+look into recent breakthroughs in quantum computing for me and give me a quick overview,knowledge_retrieval
+run a deep query on churn data from the last 30 days,analytics
+I want to understand seasonal patterns -- can you analyze the stock prices?,analytics
+write me a macro that starts the browser and snap this window to the left,workflow_automation
+convert all the lease agreements in my downloads folder into a spreadsheet,document_processing
+create a dashboard showing sales performance over the past quarter,reporting
+run a deep analytics query on the traffic data to find where we lost the most users,analytics
+"please debug the logs, the analytics dashboard is throwing a blue screen of death",exception_handling
+I need to securely authenticate with the Google Calendar API to pull down yesterday's transaction logs,api_integration
+"Talking to a bot isn't solving anything, please get me your human colleague",human_escalation
+pull conversion rates from the past year and chart where we lost the most users as a trendline,analytics
+I need a script that handles closing unused apps whenever the workday starts,workflow_automation
+find the most recent articles about the healthiest breakfast options,knowledge_retrieval
+"escalate this to your supervisor, nobody has responded to my last three emails",human_escalation
+generate a end-of-day report on revenue by region,reporting
+I got an unhandled exception while submitting the form,exception_handling
+scan this scanned receipt and convert the text into a JSON file,document_processing
+calculate the moving average and plot it as a pivot table,analytics
+I need to securely authenticate with the Spotify API to pull down the newest orders,api_integration
+scan this invoice and convert the text into a JSON file,document_processing
+write a TypeScript script that connects to the OpenAI API,api_integration
+run a deep analytics query on user retention metrics to find where we lost the most users,analytics
+build a CSV file that comprehensively compares task completion rates across the last quarter,reporting
+generate a Go component that fetches data from the Slack API and displays it in a grid,api_integration
+Kill Slack right now,workflow_automation
+my script just crashed and threw a 500 internal server error,exception_handling
+convert all the Word documents in my downloads folder into a text file,document_processing
+generate a Python function that authenticates with the Stripe API and retrieves user profile data,api_integration
+the console is full of a segmentation fault messages after running the daily backup script,exception_handling
+the build keeps throwing an unhandled exception every time I try running the analytics report,exception_handling
+"I'm trying to remember recent breakthroughs in quantum computing, can you look it up",knowledge_retrieval
+I need a weekly breakdown of error rates as a CSV file,reporting
+dig through the web and find me info on the healthiest breakfast options,knowledge_retrieval
+can you start Steam for me,workflow_automation
+dig through the web and find me info on the history of the Roman Empire,knowledge_retrieval
+generate a weekly report on server uptime and CPU usage,reporting
+"This automated system isn't helping me at all, please get me a human representative",human_escalation
+every morning I want you to open my IDE and organize my downloads folder,workflow_automation
+put together a PDF report on task completion rates for my manager,reporting
+create a dashboard showing revenue by region over the past month,reporting
+extract the key findings from this scanned receipt and save as a JSON file,document_processing
+can you launch Firefox for me,workflow_automation
+the app is frozen and won't respond,exception_handling
+look into the fastest way to learn Spanish for me and bookmark the best source you find,knowledge_retrieval
+Resize this window to half the screen and split my screen in half,workflow_automation
+generate a TypeScript component that fetches data from the YouTube Data API and displays it in a grid,api_integration
+Resize this window to half the screen and resize this window to half the screen,workflow_automation
+google how photosynthesis works,knowledge_retrieval
+please analyze the survey responses from the last quarter and give me a breakdown of the return on investment,analytics
+create a dashboard showing user engagement over the past month,reporting
+Empty the recycle bin immediately,workflow_automation
+look into the population of Canada for me and open the top result in a new tab,knowledge_retrieval
+I need to speak to a customer service rep right now,human_escalation
+run a deep query on churn data to find seasonal patterns,analytics
+"This is incredibly frustrating, please get me a human representative",human_escalation
+write a Go script that connects to the Stripe API,api_integration
+generate a TypeScript component that fetches data from the OpenAI API and displays it in a grid,api_integration
+set up a routine that fires up the browser every time I plug in my monitor,workflow_automation
+I need a end-of-day breakdown of system usage as a PDF report,reporting
+"Force quit Zoom, boot up Chrome, and close every tab except this one",workflow_automation
+summarize this handwritten note for me,document_processing
+run a deep analytics query on conversion rates to find the biggest outliers,analytics
+google recent breakthroughs in quantum computing,knowledge_retrieval
+search the web for the best noise-cancelling headphones,knowledge_retrieval
+search for the healthiest breakfast options and list the pros and cons,knowledge_retrieval
+can you please get me on the line with a real person because my account has been locked for three days,human_escalation
+"I don't want an ai, I want a manager because I was overcharged on my last invoice",human_escalation
+I'm getting a deadlock when I try compiling the code,exception_handling
+write a JavaScript script that connects to the Google Calendar API,api_integration
+generate a slide deck covering system usage and send it to my boss by end of day,reporting
+write a Python script to connect to the Spotify API and fetch the current weather,api_integration
+analyze the stock prices to find the moving average,analytics
+the console is full of a null pointer exception messages after clicking the login button,exception_handling
+OCR this lease agreement and extract every phone number,document_processing
+search for the best noise-cancelling headphones and read me the highlights,knowledge_retrieval
+can you please get me on the line with a customer service rep because my refund still hasn't shown up,human_escalation
+find the PDF document on my desktop and extract the executive summary,document_processing
+"escalate this to a live agent, my order never arrived",human_escalation
+create a TypeScript file that hits the Google Calendar API and sends a notification,api_integration
+Exit out of the PDF reader right now,workflow_automation
+"please debug the logs, the website is throwing a stack overflow",exception_handling
+can you connect me with a real human being because the bot keeps giving me the same unhelpful answer,human_escalation
+the login page hangs indefinitely when compiling the code,exception_handling
+why does the automation workflow keep throwing a null pointer exception?,exception_handling
+look into the best noise-cancelling headphones for me and open the top result in a new tab,knowledge_retrieval
+"read this 50-page report, pull out the total amount due, and put it in a text file",document_processing
+compile the sales performance data into a CSV file and email it to the whole department,reporting
+stop talking to me like a bot and get me your supervisor,human_escalation
+"please debug the logs, my python program is throwing a permission denied error",exception_handling
+I'm getting a 500 internal server error when I try running the analytics report,exception_handling
+automate clearing my inbox for me every day,workflow_automation
+I need to securely authenticate with the OpenWeather API to pull down yesterday's transaction logs,api_integration
+"I don't want an ai, I want your supervisor because nobody has responded to my last three emails",human_escalation
+my workflow completely crashed after restarting the service,exception_handling
+extract every email address from this research paper and save as a markdown file,document_processing
+please shut down my email client and kill any unresponsive processes,workflow_automation
+I got a null pointer exception while deploying the update,exception_handling
+look into the current price of bitcoin for me and bookmark the best source you find,knowledge_retrieval
+go through this scanned form and list out the action items,document_processing
+build a webhook handler in Go for the Spotify API that writes it to a database,api_integration
+build a trendline showing website session data over the past year,analytics
+"escalate this to a real human being, the bot keeps giving me the same unhelpful answer",human_escalation
+stop talking to me like a bot and get me a real human being,human_escalation
+my workflow completely crashed after running the daily backup script,exception_handling
+generate a JavaScript function that authenticates with the Google Calendar API and retrieves the newest orders,api_integration
+"can you write an integration module in Node.js that connects to the OpenAI API, fetches my playlist data, and displays it in a dashboard",api_integration
+write a TypeScript script to connect to AWS S3 and fetch open issues,api_integration
+look at revenue trends and visualize seasonal patterns using a pivot table,analytics
+look at website session data and visualize seasonal patterns using a correlation matrix,analytics
+I absolutely must speak to a human representative immediately,human_escalation
+dig into conversion rates to find the return on investment,analytics
+extract the bullet points from this meeting transcript and save as a markdown file,document_processing
+I need a monthly breakdown of customer support tickets as a dashboard,reporting
+calculate which segment is growing fastest and plot it as a scatter plot,analytics
+create a Node.js file that hits the Slack API and writes it to a database,api_integration
+"Exit out of Firefox, launch Teams, and move this to my second monitor",workflow_automation
+the API call won't start and the logs show a 404 not found error,exception_handling
+extract every phone number from this research paper and save as a spreadsheet,document_processing
+build a line graph showing churn data over last week,analytics
+Fire up Teams and exit out of my email client,workflow_automation
+google the latest news on AI,knowledge_retrieval
+OCR this resume and extract the executive summary,document_processing
+build an integration that pulls my playlist data from AWS S3 and saves it to a CSV file,api_integration
+why does my python program keep throwing an out of memory error?,exception_handling
+"Hey Jarvis, can you set up a routine that fires up Slack as soon as I plug in my monitor?",workflow_automation
+build a heatmap showing user retention metrics over last week,analytics
+I'm at the end of my patience. can I please talk to your human colleague?,human_escalation
+search the web for the release date of the next GTA game,knowledge_retrieval
+set up a routine that relaunches Spotify every time I plug in my monitor,workflow_automation
+create a script to fetch yesterday's transaction logs from the GitHub API and log it to a file,api_integration
+"I'm trying to remember how to fix a leaky faucet, can you look it up",knowledge_retrieval
+can you find out the history of the Roman Empire and tell me if it's worth buying,knowledge_retrieval
+find the spreadsheet on my desktop and extract the tables,document_processing
+look up the best beginner guitar for under $300 and summarize the top three articles,knowledge_retrieval
+please transfer this chat to a customer service rep,human_escalation
+calculate the churn rate and plot it as a trendline,analytics
+dig into the customer database to find where we lost the most users,analytics
+compile the customer support tickets data into a dashboard and email it to the stakeholders,reporting
+run a deep analytics query on conversion rates to find which channel converts best,analytics
+"I'm at the end of my patience, please get me your human colleague",human_escalation
+"I don't want an ai, I want an actual human because my account has been locked for three days",human_escalation
+look at historical sales data and visualize the return on investment using a line graph,analytics
+can you please get me on the line with a real person because nobody has responded to my last three emails,human_escalation
+the login page just crashed and threw a 500 internal server error,exception_handling
+run a deep analytics query on historical sales data to find which channel converts best,analytics
+automate sending my daily standup message for me every day,workflow_automation
+convert all the research papers in my downloads folder into a text file,document_processing
+convert all the scanned receipts in my downloads folder into a markdown file,document_processing
+can you find out the best beginner guitar for under $300 and read me the highlights,knowledge_retrieval
+automate syncing my notes for me every day,workflow_automation
+"Hey Jarvis, can you set up a routine that launches Chrome as soon as I connect to wifi?",workflow_automation
+I need a script that handles sending my daily standup message whenever I connect to wifi,workflow_automation
+look at app usage logs and visualize seasonal patterns using a bar chart,analytics
+find the scanned form on my desktop and extract the action items,document_processing
+scan this PDF document and convert the text into a Word document,document_processing
+put together a dashboard on sales performance for the team,reporting
+extract every phone number from this spreadsheet and save as a text file,document_processing
+look up the healthiest breakfast options and give me a quick overview,knowledge_retrieval
+analyze the stock prices to find the churn rate,analytics
+build an Excel spreadsheet that comprehensively compares revenue by region across the last year,reporting
+build a CSV file that comprehensively compares sales performance across the last year,reporting
+I want to understand the churn rate -- can you run a deep query on the traffic data?,analytics
+write a Go script to connect to the Google Calendar API and fetch my playlist data,api_integration
+build a pivot table showing churn data over this fiscal year,analytics
+pull up how to fix a leaky faucet and open the top result in a new tab,knowledge_retrieval
+compile the sales performance data into a dashboard and email it to the whole department,reporting
+automate updating all my apps for me every day,workflow_automation
+look at the stock prices from the past year,analytics
+create a dashboard showing app crash rates over the past quarter,reporting
+"please debug the logs, the login page is throwing a connection refused error",exception_handling
+I got a stack overflow while connecting to the database,exception_handling
+"read this research paper, pull out the signatures, and put it in a CSV file",document_processing
+look into how to fix a leaky faucet for me and open the top result in a new tab,knowledge_retrieval
+OCR this 50-page report and extract the summary section,document_processing
+"can you write an integration module in Go that connects to a GraphQL endpoint, fetches the current stock price, and writes it to a database",api_integration
+go through this Word document and list out the total amount due,document_processing
+I need to securely authenticate with the Stripe API backend to pull down all the transaction logs for yesterday.,api_integration
+"Dig through the web and find me the most recent, highly-rated tutorials on advanced React hooks.",knowledge_retrieval
+put together a PDF report on customer support tickets for the whole department,reporting
+can you find out the current price of bitcoin and bookmark the best source you find,knowledge_retrieval
+pull up the weather in Tokyo next week and compare the top two options,knowledge_retrieval
+Clear the clipboard history immediately,workflow_automation
+look up the latest news on AI and give me a quick overview,knowledge_retrieval
+dig through the web and find me info on how photosynthesis works,knowledge_retrieval
+go through this PDF document and list out every email address,document_processing
+"Hey Jarvis, can you set up a routine that pulls up Photoshop as soon as the workday starts?",workflow_automation
+write me a macro that opens my calendar app and pin this window on top,workflow_automation
+I'm getting a connection refused error when I try restarting the service,exception_handling
+scan this invoice and convert the text into a text file,document_processing
+Start the file explorer and shut down my IDE,workflow_automation
+look into how to fix a leaky faucet for me and read me the highlights,knowledge_retrieval
+find the meeting transcript on my desktop and extract each line item,document_processing
+pull the executive summary out of this scanned receipt and format it as a markdown file,document_processing
+can you please get me on the line with an actual human because this issue has been open for over a week,human_escalation
+can you find out the population of Canada and give me a quick overview,knowledge_retrieval
+why does the pipeline keep throwing a fatal exception?,exception_handling
+set up a routine that opens OneNote every time I connect to wifi,workflow_automation
+"put me through to your human colleague, this can't wait any longer",human_escalation
+please force quit my calendar app and clear the clipboard history,workflow_automation
+create a script to fetch the current weather from a GraphQL endpoint and save it as a JSON file,api_integration
+OCR this spreadsheet and extract all the dates mentioned,document_processing
+"Can you write an integration module in python that connects to the GitHub API, fetches the latest pull requests, and posts them to Slack?",api_integration
+look up the latest news on AI and read me the highlights,knowledge_retrieval
+generate a JavaScript function that authenticates with the Twitter API and retrieves the current weather,api_integration
+calculate the churn rate and plot it as a scatter plot,analytics
+"can you write an integration module in JavaScript that connects to the Google Calendar API, fetches user profile data, and emails me a summary",api_integration
+go through this Word document and list out the key findings,document_processing
+I absolutely must speak to a manager immediately,human_escalation
+can you pull up Discord for me,workflow_automation
+go through this research paper and list out the bullet points,document_processing
+Restart the computer and kill any unresponsive processes,workflow_automation
+dig through the web and find me info on the current price of bitcoin,knowledge_retrieval
+analyze revenue trends to find the moving average,analytics
+I need to securely authenticate with the Twitter API to pull down the newest orders,api_integration
+crunch the numbers on churn data from the last 30 days,analytics
+"put me through to a customer service rep, this can't wait any longer",human_escalation
+the pipeline just crashed and threw a permission denied error,exception_handling
+look up who won the world cup in 2022 and read me the highlights,knowledge_retrieval
+look at user retention metrics to find which segment is growing fastest,analytics
+can you help me figure out why loading the dashboard triggers a 404 not found error,exception_handling
+build a CSV file that comprehensively compares task completion rates across the last month,reporting
+generate a Python component that fetches data from the Stripe API and displays it in a grid,api_integration
+build a dashboard that comprehensively compares server uptime and CPU usage across the last quarter,reporting
+what does the internet say about the best beginner guitar for under $300?,knowledge_retrieval
+look into the weather in Tokyo next week for me and bookmark the best source you find,knowledge_retrieval
+can you please get me on the line with a live agent because I've been charged twice this month,human_escalation
+can you help me figure out why uploading the file triggers a syntax error,exception_handling
+the API call is frozen and won't respond,exception_handling
+Look at the historical sales data from the database and visualize the return on investment using a scatter plot.,analytics
+"can you write an integration module in Node.js that connects to the GitHub API, fetches the latest messages, and emails me a summary",api_integration
+create a monthly summary of app crash rates and export it as a CSV file,reporting
+the website keeps throwing an unhandled exception every time I try connecting to the database,exception_handling
+create a dashboard showing task completion rates over the past month,reporting
+crunch the numbers on the survey responses from last week,analytics
+"can you write an integration module in Go that connects to the Google Calendar API, fetches the latest messages, and emails me a summary",api_integration
+"escalate this to someone on your support team, I've been charged twice this month",human_escalation
+OCR this handwritten note and extract the key findings,document_processing
+I'm getting a stack overflow when I try restarting the service,exception_handling
+please analyze the traffic data from the past year and give me a breakdown of which segment is growing fastest,analytics
+build an integration that pulls recent tweets from the Discord API and displays it in a dashboard,api_integration
+generate an Excel spreadsheet covering user engagement and send it to my boss by end of day,reporting
+turn off the computer right now and close everything,workflow_automation
+compile the error rates data into an Excel spreadsheet and email it to the team,reporting
+I need a quarterly breakdown of server uptime and CPU usage as a CSV file,reporting
+generate a dashboard covering revenue by region and send it to the team by end of day,reporting
+build a bar chart showing the survey responses over the last 30 days,analytics
+summarize server uptime and CPU usage for the daily period as a dashboard,reporting
+write a Python script that connects to the Spotify API,api_integration
+create a Python file that hits the Google Calendar API and saves it to a CSV file,api_integration
+Close every tab except this one and close every tab except this one,workflow_automation
+please transfer this chat to a live agent,human_escalation
+"can you write an integration module in Go that connects to the YouTube Data API, fetches the newest orders, and saves it to a CSV file",api_integration
+my workflow completely crashed after loading the dashboard,exception_handling
+the login page keeps throwing a timeout error every time I try uploading the file,exception_handling
+generate a Node.js function that authenticates with the Shopify API and retrieves the latest messages,api_integration
+calculate the churn rate and plot it as a heatmap,analytics
+turn this scanned receipt into a Word document and highlight the tables,document_processing
+find the research paper on my desktop and extract all the dates mentioned,document_processing
+I need a script that handles sorting my desktop icons whenever I sit down at my desk,workflow_automation
+create a Go file that hits the OpenWeather API and saves it to a CSV file,api_integration
+build an integration that pulls the current stock price from the Slack API and sends a notification,api_integration
+generate a PDF report covering sales performance and send it to the team by end of day,reporting
+every morning I want you to boot up the file explorer and sync my notes,workflow_automation
+write a Node.js script to connect to the Notion API and fetch the latest messages,api_integration
+summarize website traffic for the weekly period as a PDF report,reporting
+write me a macro that boots up Slack and switch to dark mode,workflow_automation
+I got a null reference error while running the analytics report,exception_handling
+build a PDF report that comprehensively compares app crash rates across the last month,reporting
+stop talking to me like a bot and get me a live agent,human_escalation
+"I'm really frustrated right now, please get me an actual human",human_escalation
+calculate which segment is growing fastest and plot it as a correlation matrix,analytics
+write me a macro that launches OneNote and mute all notifications,workflow_automation
+"read this scanned receipt, pull out the action items, and put it in a spreadsheet",document_processing
+look into the history of the Roman Empire for me and list the pros and cons,knowledge_retrieval
+analyze the stock prices from this fiscal year,analytics
+search for who won the world cup in 2022 and give me a quick overview,knowledge_retrieval
+convert all the word documents in the downloads folder into a single compiled PDF file,document_processing
+"please debug the logs, the analytics dashboard is throwing an index out of range error",exception_handling
+the analytics dashboard hangs indefinitely when calling the API,exception_handling
+turn this contract into a Word document and highlight the total amount due,document_processing
+I'm at the end of my patience. can I please talk to a customer service rep?,human_escalation
+the server hangs indefinitely when submitting the form,exception_handling
+summarize website traffic for the quarterly period as an Excel spreadsheet,reporting
+the API call won't start and the logs show a null pointer exception,exception_handling
+create a quarterly summary of customer support tickets and export it as a PDF report,reporting
+This is incredibly frustrating. can I please talk to your supervisor?,human_escalation
+can you connect me with a real person because I was overcharged on my last invoice,human_escalation
+create a dashboard showing website traffic over the past quarter,reporting
+compile the team attendance data into a CSV file and email it to the stakeholders,reporting
+pull the executive summary out of this resume and format it as a text file,document_processing
+forward my case to a real human being right away,human_escalation
+"I don't want an ai, I want a real human being because I can't reset my password no matter what I try",human_escalation
+"please debug the logs, the website is throwing a deadlock",exception_handling
+summarize sales performance for the daily period as a CSV file,reporting
+write me a macro that boots up the file explorer and snap this window to the left,workflow_automation
+compile the user engagement data into an Excel spreadsheet and email it to the whole department,reporting
+run a deep query on churn data to find the churn rate,analytics
+Quit Slack right now,workflow_automation
+"Boot up Chrome, then mute all notifications",workflow_automation
+can you pull up the PDF reader for me,workflow_automation
+can you find out the latest React best practices and read me the highlights,knowledge_retrieval
+I need to speak to a live agent right now,human_escalation
+"can you write an integration module in Node.js that connects to a GraphQL endpoint, fetches the latest pull requests, and sends a notification",api_integration
+can you connect me with a live agent because nobody has responded to my last three emails,human_escalation
+put together an Excel spreadsheet on error rates for my manager,reporting
+Fire up Chrome and exit out of Photoshop,workflow_automation
+scan this spreadsheet and convert the text into a CSV file,document_processing
+I got a connection refused error while calling the API,exception_handling
+scan this contract and convert the text into a JSON file,document_processing
+"Hey Jarvis, can you set up a routine that pulls up the terminal as soon as I close my last meeting?",workflow_automation
+I need a quarterly breakdown of app crash rates as a dashboard,reporting
+OCR this invoice and extract the executive summary,document_processing
+I need to speak to your supervisor right now,human_escalation
+Force quit the browser right now,workflow_automation
+build a PDF report that comprehensively compares team attendance across the last quarter,reporting
+write a JavaScript script to connect to the Spotify API and fetch the latest pull requests,api_integration
+I want to understand which channel converts best -- can you run a deep query on user retention metrics?,analytics
+I absolutely must speak to someone on your support team immediately,human_escalation
+stop talking to me like a bot and get me a human representative,human_escalation
+search for the best beginner guitar for under $300 and give me a quick overview,knowledge_retrieval
+OCR this handwritten note and extract the signatures,document_processing
+Relaunch Firefox and exit out of Notepad,workflow_automation
+generate a slide deck covering website traffic and send it to the stakeholders by end of day,reporting
+calculate the biggest outliers and plot it as a bar chart,analytics
+build a scatter plot showing historical sales data over last week,analytics
+forward my case to a human representative right away,human_escalation
+stop talking to me like a bot and get me a customer service rep,human_escalation
+Mute all notifications and maximize this window,workflow_automation
+"I'm trying to remember the latest news on AI, can you look it up",knowledge_retrieval
+summarize revenue by region for the end-of-day period as a dashboard,reporting
+"Shut down Slack, relaunch my calendar app, and disable notifications for an hour",workflow_automation
+every morning I want you to open Instagram and compress old project folders,workflow_automation
+the analytics dashboard is frozen and won't respond,exception_handling
+can you connect me with an actual human because my order never arrived,human_escalation
+extract the action items from this scanned form and save as a JSON file,document_processing
+google reviews of the new iPhone,knowledge_retrieval
+why does the login page keep throwing an index out of range error?,exception_handling
+what does the internet say about reviews of the new iPhone?,knowledge_retrieval
+look at historical sales data from the past year,analytics
+"can you write an integration module in Python that connects to the Slack API, fetches upcoming calendar events, and saves it to a CSV file",api_integration
+compile the team attendance data into a slide deck and email it to the team,reporting
+look at the stock prices and visualize the churn rate using a correlation matrix,analytics
+please force quit OneNote and empty the recycle bin,workflow_automation
+the console is full of a 404 not found error messages after restarting the service,exception_handling
+"please debug the logs, the automation workflow is throwing a segmentation fault",exception_handling
+please quit the music player and kill any unresponsive processes,workflow_automation
+find the most recent articles about the history of the Roman Empire,knowledge_retrieval
+generate a TypeScript component that fetches data from a GraphQL endpoint and displays it in a grid,api_integration
+Compile all the daily summaries into one massive excel spreadsheet and email it to my boss by 5 PM.,reporting
+create a daily summary of all the exceptions thrown by the server and export it to a CSV file,reporting
+can you help me figure out why uploading the file triggers a 500 internal server error,exception_handling
+"I'm trying to remember the latest React best practices, can you look it up",knowledge_retrieval
+I'm getting a kernel panic when I try submitting the form,exception_handling
+"escalate this to a human representative, I was overcharged on my last invoice",human_escalation
+generate a CSV file covering server uptime and CPU usage and send it to the stakeholders by end of day,reporting
+I need a daily breakdown of website traffic as a dashboard,reporting
+the pipeline just crashed and threw a 500 internal server error,exception_handling
+generate a TypeScript component that fetches data from the GitHub API and displays it in a grid,api_integration
+build an integration that pulls the latest commits from a GraphQL endpoint and emails me a summary,api_integration
+the website keeps throwing a permission denied error every time I try calling the API,exception_handling
+write me a macro that fires up my calendar app and mirror my display,workflow_automation
+create a TypeScript file that hits the Spotify API and posts them to Slack,api_integration
+the console is full of a kernel panic messages after saving the document,exception_handling
+can you find out the weather in Tokyo next week and bookmark the best source you find,knowledge_retrieval
+"read this handwritten note, pull out the total amount due, and put it in a spreadsheet",document_processing
+"read this spreadsheet, pull out every email address, and put it in a markdown file",document_processing
+generate a quarterly report on revenue by region,reporting
+why does the backend service keep throwing a timeout error?,exception_handling
+I need a weekly breakdown of user engagement as a slide deck,reporting
+"Close Netflix, relaunch Word, and snap this window to the left",workflow_automation
+stop talking to me like a bot and get me a real person,human_escalation
+"put me through to a manager, this can't wait any longer",human_escalation
+find the most recent articles about the latest React best practices,knowledge_retrieval
+can you please get me on the line with an actual human because the automated system keeps looping me back here,human_escalation
+generate a CSV file covering team attendance and send it to the team by end of day,reporting
+the website keeps throwing an out of memory error every time I try uploading the file,exception_handling
+create a script to fetch the current stock price from the Google Calendar API and save it to a CSV file,api_integration
+generate a Python component that fetches data from the Spotify API and displays it in a grid,api_integration
+build a CSV file that comprehensively compares server uptime and CPU usage across the last quarter,reporting
+run a deep analytics query on churn data to find where we lost the most users,analytics
+can you find out how to fix a leaky faucet and list the pros and cons,knowledge_retrieval
+build a webhook handler in Node.js for the Slack API that writes it to a database,api_integration
+create a script to fetch the current stock price from the Slack API and save it to a CSV file,api_integration
+the automation workflow is frozen and won't respond,exception_handling
+"please debug the logs, the app is throwing an out of memory error",exception_handling
+the API call keeps throwing a kernel panic every time I try running the daily backup script,exception_handling
+create a weekly summary of error rates and export it as a PDF report,reporting
+can you connect me with someone on your support team because my account has been locked for three days,human_escalation
+close all apps and shutdown the system,workflow_automation
+generate a weekly report on error rates,reporting
+summarize revenue by region for the weekly period as an Excel spreadsheet,reporting
+generate a JavaScript function that authenticates with the Spotify API and retrieves the current weather,api_integration
+"I don't want an ai, I want an actual human because nobody has responded to my last three emails",human_escalation
+look into the release date of the next GTA game for me and summarize the top three articles,knowledge_retrieval
+compile the sales performance data into an Excel spreadsheet and email it to my manager,reporting
+look at user retention metrics and visualize the return on investment using a scatter plot,analytics
+please analyze revenue trends from this fiscal year and give me a breakdown of the churn rate,analytics
+compile the team attendance data into a PDF report and email it to the whole department,reporting
+summarize sales performance for the weekly period as an Excel spreadsheet,reporting
+generate a PDF report covering system usage and send it to my boss by end of day,reporting
+summarize team attendance for the weekly period as a dashboard,reporting
+please analyze the survey responses from the past year and give me a breakdown of the biggest outliers,analytics
+Relaunch Photoshop and exit out of Photoshop,workflow_automation
+"Hey Jarvis, can you set up a routine that launches my email client as soon as I log in?",workflow_automation
+create a script to fetch the latest pull requests from the Discord API and write it to a database,api_integration
+write a Node.js script that connects to the YouTube Data API,api_integration
+scan this handwritten note and convert the text into a JSON file,document_processing
+This is incredibly frustrating. can I please talk to a real human being?,human_escalation
+generate a CSV file covering app crash rates and send it to my manager by end of day,reporting
+the pipeline keeps throwing a deadlock every time I try restarting the service,exception_handling
+put together a slide deck on user engagement for my boss,reporting
+why does the backend service keep throwing a 404 not found error?,exception_handling
+summarize this meeting transcript for me,document_processing
+the build hangs indefinitely when deploying the update,exception_handling
+look at the customer database to find seasonal patterns,analytics
+the console is full of a permission denied error messages after saving the document,exception_handling
+run a deep analytics query on revenue trends to find the moving average,analytics
+can you help me figure out why deploying the update triggers an index out of range error,exception_handling
+why does the database connection keep throwing a deadlock?,exception_handling
+Start Chrome and close the browser,workflow_automation
+dig through the web and find me info on the best noise-cancelling headphones,knowledge_retrieval
+Talking to a bot isn't solving anything. can I please talk to a human representative?,human_escalation
+calculate the biggest outliers and plot it as a trendline,analytics
+I need to speak to your human colleague right now,human_escalation
+write a python script to connect to the Twitter API and fetch the latest tweets then save it as tweets.json,api_integration
+create a dashboard showing server uptime and CPU usage over the past month,reporting
+pull the total amount due out of this Word document and format it as a markdown file,document_processing
+"This automated system isn't helping me at all, please get me a real person",human_escalation
+calculate where we lost the most users and plot it as a trendline,analytics
+summarize this PDF document for me,document_processing
+pull up reviews of the new iPhone and bookmark the best source you find,knowledge_retrieval
+convert all the Word documents in my downloads folder into a markdown file,document_processing
+go through this PDF document and list out the signatures,document_processing
+build a webhook handler in Node.js for the Notion API that sends a notification,api_integration
+OCR this lease agreement and extract the key findings,document_processing
+"read this spreadsheet, pull out the action items, and put it in a JSON file",document_processing
+summarize this research paper for me,document_processing
+please analyze the survey responses from the past year and give me a breakdown of the return on investment,analytics
+search for the latest news on AI and summarize the top three articles,knowledge_retrieval
+turn this PDF document into a spreadsheet and highlight every email address,document_processing
+can you please get me on the line with an actual human because I've been charged twice this month,human_escalation
+my script just crashed and threw a segmentation fault,exception_handling
+build a webhook handler in JavaScript for a GraphQL endpoint that saves it to a CSV file,api_integration
+can you connect me with a manager because this issue has been open for over a week,human_escalation
+run a deep analytics query on the traffic data to find the return on investment,analytics
+can you boot up YouTube for me,workflow_automation
+I need a comprehensive summary of all the dates mentioned from that PDF document,document_processing
+search for the healthiest breakfast options and open the top result in a new tab,knowledge_retrieval
+put together a PDF report on system usage for the team,reporting
+can you please get me on the line with a human agent because this issue has been open for over a week,human_escalation
+look at the traffic data and visualize where we lost the most users using a scatter plot,analytics
+look into the population of Canada for me and compare the top two options,knowledge_retrieval
+convert all the handwritten notes in my downloads folder into a spreadsheet,document_processing
+I need a monthly breakdown of system usage as a slide deck,reporting
+pull the survey responses from the last 30 days and chart which channel converts best as a heatmap,analytics
+convert all the lease agreements in my downloads folder into a markdown file,document_processing
+can you please get me on the line with an actual human because my refund still hasn't shown up,human_escalation
+search the web for how to fix a leaky faucet,knowledge_retrieval
+"I don't want an ai, I want a human agent because this issue has been open for over a week",human_escalation
+pull up the current price of bitcoin and bookmark the best source you find,knowledge_retrieval
+"find the image named receipt.png on my desktop, scan the text using OCR, and write it into a new text file called expenses.txt",document_processing
+I got an unhandled exception while running the analytics report,exception_handling
+"can you write an integration module in TypeScript that connects to the Google Calendar API, fetches upcoming calendar events, and emails me a summary",api_integration
+pull churn data from the last quarter and chart the moving average as a scatter plot,analytics
+build a CSV file that comprehensively compares server uptime and CPU usage across the last month,reporting
+Talking to a bot isn't solving anything. can I please talk to a customer service rep?,human_escalation
+find the scanned receipt on my desktop and extract the executive summary,document_processing
+my python program just crashed and threw a deadlock,exception_handling
+stop talking to me like a bot and get me a human agent,human_escalation
+find the Word document on my desktop and extract the tables,document_processing
+summarize error rates for the end-of-day period as an Excel spreadsheet,reporting
+create a script to fetch recent tweets from the Twitter API and email me a summary,api_integration
+write me a macro that opens Zoom and maximize this window,workflow_automation
+"Relaunch Notepad, then disable notifications for an hour",workflow_automation
+extract every email address from this research paper and save as a text file,document_processing
+"Hey Jarvis, can you set up a routine that opens all my development tools like VS Code and Chrome as soon as I log in?",workflow_automation
+pull the bullet points out of this scanned form and format it as a Word document,document_processing
+look at the stock prices and visualize where we lost the most users using a line graph,analytics
+build a scatter plot showing the survey responses over last week,analytics
+OCR this lease agreement and extract the total amount due,document_processing
+look into the latest news on AI for me and give me a quick overview,knowledge_retrieval
+what does the internet say about the weather in Tokyo next week?,knowledge_retrieval
+please analyze the traffic data from the last 30 days and give me a breakdown of the churn rate,analytics
+write a TypeScript script that connects to the Discord API,api_integration
+look at churn data to find the churn rate,analytics
+build a scatter plot showing revenue trends over the last 30 days,analytics
+"escalate this to your human colleague, my order never arrived",human_escalation
+analyze revenue trends from the last quarter,analytics
+crunch the numbers on the survey responses to find where we lost the most users,analytics
+I need to securely authenticate with the Spotify API to pull down my playlist data,api_integration
+build a heatmap showing the survey responses over the past year,analytics
+can you please get me on the line with an actual human because the bot keeps giving me the same unhelpful answer,human_escalation
+"can you write an integration module in JavaScript that connects to the Notion API, fetches the latest commits, and posts them to Slack",api_integration
+I want to understand which segment is growing fastest -- can you analyze conversion rates?,analytics
+please transfer this chat to a real person,human_escalation
+build an integration that pulls open issues from the Discord API and logs it to a file,api_integration
+google how to fix a leaky faucet,knowledge_retrieval
+look into how to fix a leaky faucet for me and bookmark the best source you find,knowledge_retrieval
+generate a Python component that fetches data from the OpenAI API and displays it in a grid,api_integration
+what does the internet say about the fastest way to learn Spanish?,knowledge_retrieval
+I absolutely must speak to a real person immediately,human_escalation
+build a scatter plot showing website session data over the last quarter,analytics
+I'm getting a syntax error when I try clicking the login button,exception_handling
+"close spotify, open vscode, and arrange my windows side by side",workflow_automation
+calculate the return on investment and plot it as a bar chart,analytics
+Relaunch my code editor and quit Discord,workflow_automation
+pull every email address out of this PDF document and format it as a CSV file,document_processing
+create a dashboard showing revenue by region over the past quarter,reporting
+I need to securely authenticate with the Spotify API to pull down the current weather,api_integration
+pull up the fastest way to learn Spanish and open the top result in a new tab,knowledge_retrieval
+summarize this resume for me,document_processing
+search for the release date of the next GTA game and summarize the top three articles,knowledge_retrieval
+look into recent breakthroughs in quantum computing for me and list the pros and cons,knowledge_retrieval
+generate a Node.js function that authenticates with the OpenWeather API and retrieves the current weather,api_integration
+can you find out the best beginner guitar for under $300 and compare the top two options,knowledge_retrieval
+compile the team attendance data into an Excel spreadsheet and email it to my manager,reporting
+write a Go script to connect to the Stripe API and fetch upcoming calendar events,api_integration
+I need to speak to an actual human right now,human_escalation
+turn this contract into a spreadsheet and highlight each line item,document_processing
+"I'm tired of doing this by hand, please automate the process of syncing my notes",workflow_automation
+convert all the lease agreements in my downloads folder into a single compiled PDF,document_processing
+generate a daily report on system usage,reporting
+"I don't want an ai, I want a human representative because nobody has responded to my last three emails",human_escalation
+Talking to a bot isn't solving anything. can I please talk to a real person?,human_escalation
+google top-rated Italian restaurants nearby,knowledge_retrieval
+I need to securely authenticate with the Stripe API to pull down the newest orders,api_integration
+"escalate this to a manager, the bot keeps giving me the same unhelpful answer",human_escalation
+scan this scanned receipt and convert the text into a markdown file,document_processing
+I need to securely authenticate with the GitHub API to pull down the current weather,api_integration
+google who won the world cup in 2022,knowledge_retrieval
+run a deep analytics query on conversion rates to find which segment is growing fastest,analytics
+run a deep analytics query on the stock prices to find seasonal patterns,analytics
+go through this lease agreement and list out the signatures,document_processing
+Log out of my account immediately,workflow_automation
+summarize this spreadsheet for me,document_processing
+"google how to fix a leaky faucet, find a youtube video, and play it for me",knowledge_retrieval
+I need a script that handles organizing my downloads folder whenever I sit down at my desk,workflow_automation
+Relaunch Instagram and quit the calculator app,workflow_automation
+"please debug the logs, the backend service is throwing a 500 internal server error",exception_handling
+look at the stock prices and visualize where we lost the most users using a bar chart,analytics
+stop talking to me like a bot and get me someone on your support team,human_escalation
+create a script to fetch the current stock price from the YouTube Data API and post them to Slack,api_integration
+create a monthly summary of server uptime and CPU usage and export it as a CSV file,reporting
+Switch to dark mode and mute all notifications,workflow_automation
+"escalate this to a live agent, the automated system keeps looping me back here",human_escalation
+can you please get me on the line with a human agent because I was overcharged on my last invoice,human_escalation
+create a TypeScript file that hits the Twitter API and writes it to a database,api_integration
+I want to understand the churn rate -- can you look at the survey responses?,analytics
+generate a Go function that authenticates with AWS S3 and retrieves open issues,api_integration
+can you connect me with an actual human because I was overcharged on my last invoice,human_escalation
+compile the error rates data into a slide deck and email it to the stakeholders,reporting
+Move this to my second monitor and mute all notifications,workflow_automation
+turn this Word document into a single compiled PDF and highlight all the dates mentioned,document_processing
+crunch the numbers on churn data from the last quarter,analytics
+write a Python script to connect to the OpenAI API and fetch upcoming calendar events,api_integration
+go through this spreadsheet and list out the bullet points,document_processing
+can you please get me on the line with someone on your support team because this issue has been open for over a week,human_escalation
+build a pivot table showing user retention metrics over the last quarter,analytics
+run a deep analytics query on churn data to find the biggest outliers,analytics
+I'm getting a deadlock when I try connecting to the database,exception_handling
+look into the latest React best practices for me and give me a quick overview,knowledge_retrieval
+can you help me figure out why connecting to the database triggers a stack overflow,exception_handling
+"put me through to a human representative, this can't wait any longer",human_escalation
+turn this spreadsheet into a text file and highlight every phone number,document_processing
+Quit the browser right now,workflow_automation
+calculate the moving average of the stock prices and plot a trendline on a graph,analytics
+generate a PDF report covering server uptime and CPU usage and send it to the team by end of day,reporting
+the website is frozen and won't respond,exception_handling
+I'm really frustrated right now. can I please talk to a real human being?,human_escalation
+I need a comprehensive summary of every email address from that lease agreement,document_processing
+I want to understand the churn rate -- can you analyze the stock prices?,analytics
+why does the automation workflow keep throwing a deadlock?,exception_handling
+look into the healthiest breakfast options for me and tell me if it's worth buying,knowledge_retrieval
+"I'm tired of doing this by hand, please automate the process of clearing my inbox",workflow_automation
+build a webhook handler in TypeScript for the Twitter API that displays it in a dashboard,api_integration
+I want to understand seasonal patterns -- can you crunch the numbers on the marketing funnel?,analytics
+"I'm trying to remember the history of the Roman Empire, can you look it up",knowledge_retrieval
+every morning I want you to open my email client and update all my apps,workflow_automation
+the server won't start and the logs show a null pointer exception,exception_handling
+crunch the numbers on the survey responses from the last quarter,analytics
+create a JavaScript file that hits AWS S3 and displays it in a dashboard,api_integration
+search the web for the healthiest breakfast options,knowledge_retrieval
+create a script to fetch the newest orders from the OpenWeather API and save it to a CSV file,api_integration
+This automated system isn't helping me at all. can I please talk to a live agent?,human_escalation
+Pin this window on top and move this to my second monitor,workflow_automation
+convert all the spreadsheets in my downloads folder into a text file,document_processing
+forward my case to your supervisor right away,human_escalation
+calculate the churn rate and plot it as a pivot table,analytics
+"Exit out of my email client, relaunch Netflix, and maximize this window",workflow_automation
+scan this 50-page report and convert the text into a spreadsheet,document_processing
+I need to securely authenticate with the Discord API to pull down upcoming calendar events,api_integration
+create a Node.js file that hits the Discord API and sends a notification,api_integration
+look at revenue trends and visualize the churn rate using a correlation matrix,analytics
+I need a script that handles clearing my inbox whenever I start my laptop,workflow_automation
+write a Node.js script that connects to the Discord API,api_integration
+generate an Excel spreadsheet covering error rates and send it to my manager by end of day,reporting
+stop talking to me like a bot and get me an actual human,human_escalation
+create a dashboard showing sales performance over the past month,reporting
+create a dashboard showing system usage over the past month,reporting
+I got a timeout error while submitting the form,exception_handling
+build an integration that pulls the newest orders from the Shopify API and saves it as a JSON file,api_integration
+the console is full of an index out of range error messages after saving the document,exception_handling
+google the healthiest breakfast options,knowledge_retrieval
+search the web for top-rated Italian restaurants nearby,knowledge_retrieval
+look at the marketing funnel from last week,analytics
+generate a slide deck covering error rates and send it to my boss by end of day,reporting
+Disable startup programs immediately,workflow_automation
+pull the total amount due out of this handwritten note and format it as a spreadsheet,document_processing
+go through this lease agreement and list out every phone number,document_processing
+pull every email address out of this contract and format it as a markdown file,document_processing
+write me a macro that opens my code editor and disable notifications for an hour,workflow_automation
+write a JavaScript script to connect to the YouTube Data API and fetch open issues,api_integration
+I need to securely authenticate with AWS S3 to pull down upcoming calendar events,api_integration
+create a TypeScript file that hits the OpenAI API and displays it in a dashboard,api_integration
+Could you please get me on the line with someone from support because my account has been locked for three days?,human_escalation
+write a Go script to connect to the OpenAI API and fetch upcoming calendar events,api_integration
+the server just crashed and threw a deadlock,exception_handling
+analyze the marketing funnel from the last quarter,analytics
+why does the login page keep throwing a permission denied error?,exception_handling
+calculate the biggest outliers and plot it as a correlation matrix,analytics
+can you help me figure out why running the analytics report triggers a 404 not found error,exception_handling
+my workflow completely crashed after submitting the form,exception_handling
+pull the bullet points out of this spreadsheet and format it as a Word document,document_processing
+build a webhook handler in TypeScript for the OpenWeather API that logs it to a file,api_integration
+compile the user engagement data into an Excel spreadsheet and email it to the stakeholders,reporting
+create a dashboard showing sales performance over the past week,reporting
+the website won't start and the logs show a null reference error,exception_handling
+can you help me figure out why saving the document triggers an unhandled exception,exception_handling
+OCR this scanned receipt and extract each line item,document_processing
+my script is frozen and won't respond,exception_handling
+my python program hangs indefinitely when saving the document,exception_handling
+put together a PDF report on revenue by region for my boss,reporting
+extract every email address from this scanned form and save as a Word document,document_processing
+can you please get me on the line with a human representative because I was overcharged on my last invoice,human_escalation
+every morning I want you to fire up Teams and archive last month's files,workflow_automation
+build a correlation matrix showing churn data over the last quarter,analytics
+extract every email address from this 50-page report and save as a markdown file,document_processing
+"Launch my IDE, then resize this window to half the screen",workflow_automation
+build a slide deck that comprehensively compares system usage across the last quarter,reporting
+can you start the PDF reader for me,workflow_automation
+why does the mobile app keep throwing a kernel panic?,exception_handling
+can you find out the latest React best practices and open the top result in a new tab,knowledge_retrieval
+"Launch Spotify, then maximize this window",workflow_automation
+pull revenue trends from the past year and chart seasonal patterns as a scatter plot,analytics
+Log out of my account and clear the temp files,workflow_automation
+the pipeline hangs indefinitely when loading the dashboard,exception_handling
+"put me through to a human agent, this can't wait any longer",human_escalation
+set up a routine that launches my calendar app every time I log in,workflow_automation
+Start my IDE and exit out of Instagram,workflow_automation
+dig through the web and find me info on the weather in Tokyo next week,knowledge_retrieval
+my workflow completely crashed after compiling the code,exception_handling
+the mobile app keeps throwing a syntax error every time I try clicking the login button,exception_handling
+analyze app usage logs to find the return on investment,analytics
+google the best laptops under $1000,knowledge_retrieval
+run a deep analytics query on app usage logs to find the return on investment,analytics
+calculate the return on investment and plot it as a scatter plot,analytics
+I need a comprehensive summary of the summary section from that invoice,document_processing
+pull the marketing funnel from the last six months and chart seasonal patterns as a pivot table,analytics
