@@ -1,7 +1,40 @@
 import os
+import imaplib
 import smtplib
+from email import policy
+from email.parser import BytesHeaderParser
 from email.message import EmailMessage
 import mimetypes
+
+def inbox_briefing():
+    address = os.getenv("GMAIL_ADDRESS")
+    password = os.getenv("GMAIL_APP_PASSWORD")
+    if not address or not password:
+        return {"status": "unconfigured", "message": "Set GMAIL_ADDRESS and GMAIL_APP_PASSWORD in .env.local and restart Jarvis to enable inbox updates."}
+    try:
+        with imaplib.IMAP4_SSL("imap.gmail.com", timeout=10) as inbox:
+            inbox.login(address, password)
+            if inbox.select("INBOX", readonly=True)[0] != "OK":
+                raise imaplib.IMAP4.error("Inbox selection failed")
+            status, data = inbox.uid("search", None, "UNSEEN")
+            if status != "OK":
+                raise imaplib.IMAP4.error("Unread search failed")
+            unread = data[0].split()
+            headings = []
+            for uid in reversed(unread[-3:]):
+                status, parts = inbox.uid("fetch", uid, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT)])")
+                if status != "OK":
+                    continue
+                for part in parts:
+                    if isinstance(part, tuple) and isinstance(part[1], bytes):
+                        header = BytesHeaderParser(policy=policy.default).parsebytes(part[1])
+                        headings.append(f"{header.get('From', 'Unknown sender')}: {header.get('Subject', '(no subject)')}")
+                        break
+            message = f"You have {len(unread)} unread emails." if unread else "Your inbox has no unread emails."
+            return {"status": "ok", "unread": len(unread), "message": message, "latest": headings}
+    except (imaplib.IMAP4.error, OSError, EOFError):
+        return {"status": "error", "message": "Inbox check failed. Check your connection and Gmail app password."}
+
 
 def send_email(to_address: str, subject: str, body: str, attachment_paths: list[str] = None) -> tuple[bool, str]:
     """Send an email using SMTP."""

@@ -14,15 +14,7 @@ def get_system_stats() -> dict:
 
 
 def run_command(command: str) -> str:
-    import subprocess
-    try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=10, shell=True)
-        output = result.stdout.strip() or result.stderr.strip()
-        return output or "Command completed with no output."
-    except subprocess.TimeoutExpired:
-        return "Command timed out after 10 seconds."
-    except Exception as e:
-        return f"Error running command: {e}"
+    return "Error: arbitrary shell commands are disabled. Use a dedicated desktop tool."
 
 
 def open_real_app(app_name: str) -> str:

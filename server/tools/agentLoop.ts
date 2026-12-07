@@ -1,9 +1,10 @@
-import { getEnvValue } from "../config";
+import modelDefaults from "../../jarvis-python/model-defaults.json";
+import { getNvidiaModel, getEnvValue } from "../config";
 import { getTool, getToolsForLLM, getAllTools, ToolResult } from "./toolRegistry";
 
 async function callNIM(messages: { role: string; content: string }[]): Promise<any> {
   const apiKey = getEnvValue("NVIDIA_API_KEY");
-  const model = getEnvValue("NVIDIA_MODEL") || "meta/llama-3.2-1b-instruct";
+  const model = getNvidiaModel();
 
   const response = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
     method: "POST",
@@ -14,6 +15,7 @@ async function callNIM(messages: { role: string; content: string }[]): Promise<a
     body: JSON.stringify({
       model,
       messages,
+      ...(model === modelDefaults.text ? { chat_template_kwargs: { enable_thinking: false } } : {}),
       response_format: { type: "json_object" },
       temperature: 0.1,
       max_tokens: 1024,

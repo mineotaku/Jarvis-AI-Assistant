@@ -1,5 +1,7 @@
 import sys
-sys.path.insert(0, '.')
+from pathlib import Path
+from unittest.mock import patch
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from state import initial_state
 from nodes.aggregator import aggregator_node
@@ -39,7 +41,8 @@ assert state["response"] == "", f"FAIL: response should be empty, got {state['re
 print("  PASS: no premature response set")
 print()
 
-tool_executor_node(state)
+with patch.dict("nodes.tool_executor.TOOL_REGISTRY", {"launch_app": lambda **kwargs: "Successfully launched notepad"}):
+    tool_executor_node(state)
 print("After tool_executor:")
 print("  state['tool_results']:", state["tool_results"])
 # Check the action is marked executed
@@ -71,6 +74,7 @@ print("  planner_notes:", repr(state2["planner_notes"]))
 # For chat (no actions), the planner response is still useful as planner_notes
 tool_executor_node(state2)  # no actions to execute
 responder_node(state2)
+assert state2["response"] == state2["planner_notes"]
 print("  Final response:", repr(state2["response"]))
 print()
 
@@ -90,7 +94,8 @@ state3["planner_results"] = [
     }
 ]
 aggregator_node(state3)
-tool_executor_node(state3)
+with patch("nodes.tool_executor._execute_single_action", return_value=(False, "", "Action failed")):
+    tool_executor_node(state3)
 print("Test 3 - error scenario:")
 print("  tool_results:", state3["tool_results"])
 # Verify the delete_file actually executed (or attempted to)
@@ -100,7 +105,7 @@ for a in state3["actions"]:
 responder_node(state3)
 print("  Final response:", repr(state3["response"]))
 print("  Expected: response should NOT say 'task completed' since app failed to launch")
-assert "Task completed" not in state3["response"], "FAIL: responder claimed task completed despite errors"
+assert state3["response"].count("Failed:") == 2, "FAIL: responder claimed task completed despite errors"
 print("  PASS: responder did not falsely claim task completion")
 print()
 

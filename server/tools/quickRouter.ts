@@ -1,73 +1,75 @@
+import { backendFetch } from "../config";
 import { getTool } from "./toolRegistry";
 
-export async function quickRoute(command: string): Promise<{ routed: boolean; reply?: string }> {
+type Shortcut = { routed: boolean; reply?: string; pendingApp?: string };
+
+async function openInBrowser(app: string, website?: string): Promise<Shortcut> {
+  const response = await backendFetch("/api/app/control", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ app_name: app, action: "browser", website })
+  });
+  const result = await response.json();
+  return { routed: true, reply: result.message || "Browser launch failed.", pendingApp: result.pendingApp };
+}
+
+export async function quickRoute(command: string, pendingApp?: string): Promise<Shortcut> {
   const lower = command.toLowerCase();
 
-  // Time request
-  if (/\b(what\s+time|current\s+time|time\s+now)\b/.test(lower)) {
-    const tool = getTool("shell_exec");
-    if (tool) {
-      const result = await tool.execute({ command: "powershell -Command \"Get-Date -Format 'yyyy-MM-dd HH:mm:ss'\"" });
-      return { routed: true, reply: `The current time is ${result.data?.trim() || result.message}, sir.` };
-    }
+  const phrase = command.trim().replace(/^(?:(?:can|could|would) you\s+)(?:please\s+)?/i, "").replace(/[.!?]+$/, "");
+  if (/youtube/i.test(phrase) && /\b(latest|newest|most recent|lates)\b/i.test(phrase) && /\b(play|watch)\b/i.test(phrase)) {
+    const response = await backendFetch("/api/media/latest", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ command: phrase }), signal: AbortSignal.timeout(200000)
+    });
+    return { routed: true, reply: (await response.json()).message };
+  }
+  const browser = phrase.match(/^(?:please\s+)?(?:open|launch|start)\s+(.+?)\s+(?:in|through|using|via|on)\s+(?:(?:the|my|a|your)\s+)?(?:web\s+)?browser(?:\s+(?:at|using)\s+(\S+))?$/i);
+  if (browser) {
+    const app = /^(?:it|that|this|the app)$/i.test(browser[1]) ? pendingApp : browser[1];
+    if (!app) return { routed: true, reply: "Which app should I open in your browser?" };
+    return openInBrowser(app, browser[2]);
+  }
+  if (pendingApp) {
+    if (/^(?:yes(?:,? please)?|sure|please do|use (?:the |my )?browser)$/i.test(phrase)) return openInBrowser(pendingApp);
+    if (/^(?:no(?: thanks)?|cancel|never mind|nevermind)$/i.test(phrase)) return { routed: true, reply: "Okay." };
+    const address = phrase.replace(/^(?:use|open|at)\s+/i, "").replace(/\s+dot\s+/gi, ".");
+    if (/^(?:https?:\/\/)?[\w-]+(?:\.[\w-]+)+(?:[/:?#]\S*)?$/i.test(address)) return openInBrowser(pendingApp, address);
   }
 
-  // Lock
-  if (/\b(lock|secure)\s+(system|computer|pc|machine|workstation)\b/.test(lower) || lower === "lock") {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "lock" }); return { routed: true, reply: r.message }; }
+  if (/^(?:time|what time is it|current time|time now)[?.!]?$/i.test(command.trim())) {
+    return { routed: true, reply: new Date().toLocaleTimeString() };
   }
 
-  // Shutdown
-  if (/\b(?:shut\s*down|shutdown)\b/.test(lower) && !lower.includes("cancel")) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "shutdown" }); return { routed: true, reply: r.message }; }
+  if (/^(?:date|today.s date|what is the date)[?.!]?$/i.test(command.trim())) {
+    return { routed: true, reply: new Date().toLocaleDateString(undefined, { dateStyle: "long" }) };
+  }
+  if (/^(?:help|hello|hi)[?.!]?$/i.test(command.trim())) {
+    return { routed: true, reply: "Try asking the time, opening an app, or searching the web. Configure a model in Settings for general requests." };
+  }
+  if (/^(?:check|read|summarize|show)(?: my| the)? (?:emails?|mails?|inbox)(?: updates?)?$/i.test(phrase)) {
+    const response = await backendFetch("/api/mail/briefing", { signal: AbortSignal.timeout(45000) });
+    const briefing = await response.json();
+    return { routed: true, reply: [briefing.message || "Inbox check unavailable.", ...(briefing.latest || [])].join(" ") };
   }
 
-  // Sleep
-  if (/\b(?:sleep|hibernate|suspend)\b/.test(lower) && !lower.includes("cancel")) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "sleep" }); return { routed: true, reply: r.message }; }
+  const video = phrase.match(/^(?:search|find)(?: on)? youtube for (.+)$/i)
+    || phrase.match(/^(?:search(?: for)?|find) (.+?) on youtube$/i);
+  if (video) {
+    const result = await getTool("browser_youtube")!.execute({ query: video[1] });
+    return { routed: true, reply: result.message };
   }
-
-  // Switch User
-  if (/\b(?:switch\s*user|log\s*off|sign\s*out)\b/.test(lower)) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "switch_user" }); return { routed: true, reply: r.message }; }
-  }
-
-  // Restart
-  if (/\b(?:restart|reboot)\b/.test(lower) && !lower.includes("cancel") && !lower.includes("app")) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "restart" }); return { routed: true, reply: r.message }; }
-  }
-
-  // Mute / volume
-  if (/\b(mute|unmute)\b/.test(lower)) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "mute" }); return { routed: true, reply: r.message }; }
-  }
-  if (/\bvolume\s*up\b/.test(lower)) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "volume_up" }); return { routed: true, reply: r.message }; }
-  }
-  if (/\bvolume\s*down\b/.test(lower)) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "volume_down" }); return { routed: true, reply: r.message }; }
-  }
-
-  // Minimize all
-  if (/\b(minim[i|i]se\s*all|show\s*desktop)\b/.test(lower)) {
-    const tool = getTool("system_control");
-    if (tool) { const r = await tool.execute({ action: "minimize_all" }); return { routed: true, reply: r.message }; }
+  const search = command.trim().match(/^(?:search|google|look up)\s+(.+)$/i);
+  if (search) {
+    const result = await getTool("open_url")!.execute({ url: "https://www.google.com/search?q=" + encodeURIComponent(search[1]) });
+    return { routed: true, reply: result.message };
   }
 
   // Open app: "open X" or "launch X" fast path
-  const openMatch = lower.match(/^(?:open|launch|start|run)\s+(.+)$/);
-  if (openMatch) {
+  const openMatch = phrase.match(/^(?:please\s+)?(?:open|launch|start)\s+([\p{L}\p{N}][\p{L}\p{N} &+_.-]*)$/iu);
+  if (openMatch && !/\band\s+(?:open|launch|search|play|send|create)\b/i.test(openMatch[1])) {
     const app = openMatch[1].trim().replace(/"/g, "").replace(/\.$/, "");
     const tool = getTool("app_launch");
-    if (tool) { const r = await tool.execute({ app_name: app }); return { routed: true, reply: r.message }; }
+    if (tool) { const r = await tool.execute({ app_name: app }); return { routed: true, reply: r.message, pendingApp: r.pendingApp }; }
   }
 
   // Close app: "close X" or "kill X"

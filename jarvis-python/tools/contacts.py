@@ -1,9 +1,9 @@
 import json
-from pathlib import Path
+from config import MEMORY_DB_PATH
 
 class ContactsRegistry:
     def __init__(self):
-        self.contacts_file = Path(__file__).resolve().parent.parent / "memory" / "contacts.json"
+        self.contacts_file = MEMORY_DB_PATH.with_name("contacts.json")
         self.contacts = self._load_contacts()
 
     def _load_contacts(self) -> dict:

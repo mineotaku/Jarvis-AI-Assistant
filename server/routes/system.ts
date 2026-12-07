@@ -3,13 +3,23 @@ import os from "os";
 
 const router = Router();
 
-// Use os.loadavg() for platform-independent CPU measurement
-function getCpuLoad(): number {
-  const load = os.loadavg();
-  if (load.length > 0) {
-    return Math.min(100, Math.round(load[0] * 100 / os.cpus().length));
+function sampleCpu() {
+  return os.cpus().reduce((sample, cpu) => ({
+    idle: sample.idle + cpu.times.idle,
+    total: sample.total + Object.values(cpu.times).reduce((sum, time) => sum + time, 0)
+  }), { idle: 0, total: 0 });
+}
+
+let previous = sampleCpu();
+let cpuPercent = 0;
+function getCpuLoad() {
+  const current = sampleCpu();
+  const elapsed = current.total - previous.total;
+  if (elapsed > 0) {
+    cpuPercent = Math.round(100 * (1 - (current.idle - previous.idle) / elapsed));
+    previous = current;
   }
-  return 0;
+  return cpuPercent;
 }
 
 router.get("/api/system/stats", (req, res) => {
@@ -18,7 +28,7 @@ router.get("/api/system/stats", (req, res) => {
   const ramUsedPercent = Math.round(((totalMem - freeMem) / totalMem) * 100);
   const cpuLoadPercent = getCpuLoad();
 
-  res.json({ cpu: cpuLoadPercent, ram: ramUsedPercent, security: "secured" });
+  res.json({ cpu: cpuLoadPercent, ram: ramUsedPercent, security: "unassessed" });
 });
 
 router.post("/api/exec/open", (req, res) => {
@@ -27,38 +37,20 @@ router.post("/api/exec/open", (req, res) => {
     return res.status(400).json({ error: "Missing app parameter" });
   }
 
-  // Sanitize the app name to prevent command injection
-  const sanitized = app.replace(/[^a-zA-Z0-9\s\-.]/g, "").trim();
-  if (!sanitized || sanitized.length > 50) {
-    return res.status(400).json({ error: "Invalid app name" });
-  }
-
-  const appMap: Record<string, string> = {
-    chrome: "chrome",
-    notepad: "notepad",
-    explorer: "explorer",
-    cmd: "cmd",
-    calc: "calc",
-    mspaint: "mspaint",
+  const executables: Record<string, string> = {
+    chrome: "chrome.exe", notepad: "notepad.exe", explorer: "explorer.exe",
+    cmd: "cmd.exe", calc: "calc.exe", mspaint: "mspaint.exe"
   };
-  const target = appMap[sanitized.toLowerCase()] || sanitized;
-
-  // Use spawn with args array instead of exec to prevent command injection
+  const target = executables[app.toLowerCase().trim()];
+  if (typeof target !== "string") return res.status(400).json({ error: "Unknown shortcut" });
   import("child_process").then(({ spawn }) => {
-    const proc = spawn("cmd", ["/c", "start", "", target], {
-      detached: true,
-      stdio: "ignore",
-      timeout: 5000,
+    const proc = spawn(target, [], { detached: true, stdio: "ignore" });
+    proc.once("error", () => res.status(503).json({ success: false, message: "Application unavailable." }));
+    proc.once("spawn", () => {
+      proc.unref();
+      res.json({ success: true, message: "Application launched." });
     });
-    proc.on("error", (err) => {
-      console.error(`Failed to launch app ${sanitized}:`, err);
-      return res.status(500).json({ error: `Failed to launch app: ${err.message}` });
-    });
-    proc.unref();
-    res.json({ success: true, message: `Successfully launched ${sanitized}` });
-  }).catch((err) => {
-    res.status(500).json({ error: `Failed to launch: ${err.message}` });
-  });
+  }).catch(nextError => res.status(500).json({ error: String(nextError) }));
 });
 
 export default router;

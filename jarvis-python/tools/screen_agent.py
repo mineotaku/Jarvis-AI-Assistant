@@ -13,10 +13,11 @@ pyautogui.PAUSE = 0.1
 
 class ScreenAgent:
     def __init__(self, model_name: str = None):
-        from config import VISION_MODEL
-        self.api_key = os.getenv("NVIDIA_API_KEY", "")
-        self.model = model_name or VISION_MODEL
-        self.base_url = "https://integrate.api.nvidia.com/v1/chat/completions"
+        from config import VISION_MODEL, OPENAI_MODEL, OPENAI_API_KEY, LLM_PROVIDER, NVIDIA_BASE_URL
+        self.openai = LLM_PROVIDER == "openai"
+        self.api_key = OPENAI_API_KEY if self.openai else os.getenv("NVIDIA_API_KEY", "")
+        self.model = model_name or (OPENAI_MODEL if self.openai else VISION_MODEL)
+        self.base_url = ("https://api.openai.com" if self.openai else NVIDIA_BASE_URL.rstrip("/")) + "/v1/chat/completions"
 
     def capture_screen(self, save_path=None):
         """Captures full screen and optionally saves to disk"""
@@ -32,7 +33,7 @@ class ScreenAgent:
     def analyze_screen(self, instruction):
         """Captures screen, converts to base64, and asks NVIDIA NIM vision model to analyze it"""
         if not self.api_key:
-            return "Vision analysis unavailable: NVIDIA_API_KEY is not configured in Sector Config."
+            return "Vision analysis unavailable: configure the selected provider API key."
 
         screenshot = self.capture_screen()
         if not screenshot:
@@ -60,8 +61,7 @@ class ScreenAgent:
                     ]
                 }
             ],
-            "max_tokens": 512,
-            "temperature": 0.2
+            **({"max_completion_tokens": 2048} if self.openai else {"max_tokens": 2048, "temperature": 0.2})
         }
 
         try:
@@ -69,7 +69,7 @@ class ScreenAgent:
             if res.ok:
                 data = res.json()
                 return data["choices"][0]["message"]["content"]
-            return f"NVIDIA NIM Vision Error (Status {res.status_code}): {res.text}"
+            return f"Vision API error (Status {res.status_code}): {res.text}"
         except Exception as e:
             return f"Vision API request failed: {e}"
 

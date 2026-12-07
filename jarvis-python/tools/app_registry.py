@@ -3,23 +3,39 @@ import sys
 import glob
 import subprocess
 import shutil
+import json
 import difflib
+import re
+import webbrowser
+from urllib.parse import urlsplit
+from memory.store import get_app_website, save_app_website
 from pathlib import Path
 
-# Resolve Windows shortcuts (.lnk files) using ctypes/comtypes or powershell
-def resolve_shortcut(lnk_path):
-    try:
-        # Use PowerShell to resolve lnk shortcut target path
-        escaped_path = lnk_path.replace('"', '\\"')
-        ps_cmd = ["powershell", "-NoProfile", "-Command", f'$sh = New-Object -ComObject WScript.Shell; $sh.CreateShortcut("{escaped_path}").TargetPath']
-        res = subprocess.run(ps_cmd, capture_output=True, text=True, timeout=3)
-        if res.returncode == 0:
-            target = res.stdout.strip()
-            if target and os.path.exists(target):
-                return target
-    except Exception:
-        pass
-    return lnk_path
+WEB_APPS = {
+    "chatgpt": "https://chatgpt.com/", "chat gpt": "https://chatgpt.com/",
+    "spotify": "https://open.spotify.com/", "youtube": "https://www.youtube.com/",
+    "gmail": "https://mail.google.com/", "discord": "https://discord.com/app",
+    "whatsapp": "https://web.whatsapp.com/", "instagram": "https://www.instagram.com/",
+    "google docs": "https://docs.google.com/", "figma": "https://www.figma.com/",
+    "notion": "https://www.notion.so/", "github": "https://github.com/",
+}
+
+
+def app_key(name):
+    return " ".join(name.casefold().split())
+
+
+def website_url(value):
+    value = value.strip()
+    if not value or re.search(r"[\s\\\x00-\x1f]", value):
+        raise ValueError("Please give the website address.")
+    url = value if "://" in value else "https://" + value
+    parsed = urlsplit(url)
+    if (parsed.scheme not in {"https", "http"} or parsed.username is not None
+            or not re.fullmatch(r"(?:[a-zA-Z0-9-]+\.)+[a-zA-Z0-9-]+", parsed.hostname or "")):
+        raise ValueError("Please give an HTTP or HTTPS website address.")
+    return url
+
 
 class AppRegistry:
     def __init__(self):
@@ -41,18 +57,14 @@ class AppRegistry:
                 for lnk in menu.rglob("*.lnk"):
                     name = lnk.stem.lower()
                     # Resolve shortcut target
-                    target = resolve_shortcut(str(lnk))
-                    if target and os.path.exists(target) and target.endswith(".exe"):
-                        self.apps[name] = target
+                    self.apps[name] = str(lnk)
 
         # 2. Desktop shortcuts
         desktop = Path(os.path.expanduser("~/Desktop"))
         if desktop.exists():
             for lnk in desktop.glob("*.lnk"):
                 name = lnk.stem.lower()
-                target = resolve_shortcut(str(lnk))
-                if target and os.path.exists(target) and target.endswith(".exe"):
-                    self.apps[name] = target
+                self.apps[name] = str(lnk)
 
         # 3. Registry App Paths
         try:
@@ -62,7 +74,6 @@ class AppRegistry:
             ]
             res = subprocess.run(ps_cmd, capture_output=True, text=True, timeout=5)
             if res.returncode == 0 and res.stdout.strip():
-                import json
                 try:
                     data = json.loads(res.stdout)
                     if isinstance(data, dict):
@@ -80,8 +91,23 @@ class AppRegistry:
         except Exception:
             pass
 
+        if sys.platform == "win32":
+            try:
+                listing = subprocess.run(
+                    ["powershell", "-NoProfile", "-Command",
+                     "[Console]::OutputEncoding=[Text.Encoding]::UTF8; Get-StartApps | ConvertTo-Json -Compress"],
+                    capture_output=True, encoding="utf-8-sig", timeout=8, check=True,
+                )
+                entries = json.loads(listing.stdout)
+                for entry in entries if isinstance(entries, list) else [entries]:
+                    if entry.get("Name") and entry.get("AppID"):
+                        self.apps.setdefault(app_key(entry["Name"]), "shell:AppsFolder\\" + entry["AppID"])
+            except (OSError, ValueError, subprocess.SubprocessError):
+                pass
+
         # 4. Hardcoded known executables
         hardcoded_execs = {
+            "character map": str(Path(os.environ.get("SystemRoot", "C:/Windows")) / "System32" / "charmap.exe"),
             "notepad": "C:/Windows/notepad.exe",
             "calc": "C:/Windows/System32/calc.exe",
             "cmd": "C:/Windows/System32/cmd.exe",
@@ -126,10 +152,28 @@ class AppRegistry:
 
         return None
 
+    def open_website(self, name, address=""):
+        key = app_key(name)
+        saved = get_app_website(key)
+        address = address or saved or WEB_APPS.get(key)
+        if not address:
+            return False, f"Which website should I use for {name}?", True
+        try:
+            url = website_url(address)
+        except ValueError as error:
+            return False, str(error), True
+        if not webbrowser.open(url, new=2):
+            return False, f"The browser could not open {url}.", False
+        if saved != url:
+            save_app_website(key, url)
+        return True, f"Opened {name} in your browser.", False
+
     def launch_app(self, query):
         """Launches an app by name. Falls back to browser if app not found.
 
         Returns (success: bool, message: str, fallback_browser: bool)."""
+        if get_app_website(app_key(query)):
+            return self.open_website(query)
         # 1. Check if the window is already running and visible/minimized
         from tools.window_manager import window_manager
         focused, msg = window_manager.focus_window(query)
@@ -141,29 +185,19 @@ class AppRegistry:
         if not result:
             # SAFETY: Do not fuzzy-match to a random unrelated app.
             # Instead, return a message suggesting the app is not installed.
-            return False, f"Application '{query}' is not installed on this machine.", True
+            return False, f"I couldn't find {query} on this computer. Would you like to open it in your browser?", True
 
         name, path = result
         try:
-            if sys.platform == "win32":
-                subprocess.Popen([path], cwd=str(Path(path).parent),
-                                creationflags=subprocess.CREATE_NEW_CONSOLE | subprocess.DETACHED_PROCESS)
+            if path.startswith("shell:AppsFolder"):
+                subprocess.Popen(["explorer.exe", path])
+            elif sys.platform == "win32":
+                os.startfile(path)
             else:
                 subprocess.Popen([path], cwd=str(Path(path).parent))
-            import time
-            time.sleep(2.0)
-            return True, f"Successfully launched {name}", False
-        except Exception as e:
-            try:
-                if sys.platform == "win32":
-                    subprocess.Popen([path], shell=True, creationflags=subprocess.CREATE_NEW_CONSOLE | subprocess.DETACHED_PROCESS)
-                else:
-                    subprocess.Popen([path], shell=True)
-                import time
-                time.sleep(2.0)
-                return True, f"Successfully launched {name} via shell fallback", False
-            except Exception as ex:
-                return False, f"Failed to launch {name} at {path}: {ex}", False
+            return True, f"Launched {name}", False
+        except OSError as exc:
+            return False, f"Failed to launch {name}: {exc}", False
 
     def close_app(self, query):
         """Kills process by strictly matching executable or app name."""
@@ -177,7 +211,7 @@ class AppRegistry:
             
         process_base = query
         
-        if result:
+        if result and result[1].lower().endswith(".exe"):
             proc_name = os.path.basename(result[1])
             process_base = proc_name.replace(".exe", "")
 
@@ -186,12 +220,6 @@ class AppRegistry:
             res = subprocess.run(["taskkill", "/F", "/IM", proc_name], capture_output=True, text=True)
             if res.returncode == 0:
                 return True, f"Successfully closed application process: {proc_name}"
-
-            # 2. Try powershell strict match
-            ps_cmd = ["powershell", "-NoProfile", "-Command", f"Stop-Process -Name '{process_base}' -Force -ErrorAction SilentlyContinue"]
-            res = subprocess.run(ps_cmd, capture_output=True, text=True)
-            if res.returncode == 0:
-                return True, f"Closed process '{process_base}' via PowerShell"
 
             return False, f"Process {proc_name} is not currently running or could not be found."
         except Exception as e:

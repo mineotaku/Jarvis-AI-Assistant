@@ -1,5 +1,8 @@
 import re
 import json
+from functools import lru_cache
+from pathlib import Path
+import joblib
 from state import JarvisState
 from models import registry
 
@@ -70,6 +73,11 @@ def _looks_like_deletion(text: str) -> bool:
     return False
 
 
+@lru_cache(maxsize=1)
+def load_classifier(model_path):
+    return joblib.load(str(model_path))
+
+
 def router_node(state: JarvisState) -> JarvisState:
     user_input = state["user_input"].strip().lower()
     original_input = state["user_input"].strip()
@@ -83,9 +91,6 @@ def router_node(state: JarvisState) -> JarvisState:
             return state
 
     # 2. Use fast local scikit-learn intent classifier if available
-    import os
-    import joblib
-    from pathlib import Path
     
     local_model_success = False
     model_path = Path(__file__).resolve().parent.parent / "brain" / "model.joblib"
@@ -95,7 +100,7 @@ def router_node(state: JarvisState) -> JarvisState:
     if model_path.exists():
         try:
             # Load the pipeline
-            clf = joblib.load(str(model_path))
+            clf = load_classifier(model_path)
             
             # Predict intent
             predicted_intent = clf.predict([original_input])[0]

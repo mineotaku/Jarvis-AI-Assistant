@@ -19,6 +19,10 @@ def init_db():
             value TEXT NOT NULL,
             updated_at TEXT NOT NULL
         );
+        CREATE TABLE IF NOT EXISTS app_websites (
+            app TEXT PRIMARY KEY,
+            url TEXT NOT NULL
+        );
         CREATE TABLE IF NOT EXISTS conversations (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             role TEXT NOT NULL,
@@ -44,6 +48,24 @@ def init_db():
     """)
     conn.commit()
     conn.close()
+
+
+def get_app_website(app: str) -> str:
+    conn = get_connection()
+    try:
+        row = conn.execute("SELECT url FROM app_websites WHERE app = ?", (app,)).fetchone()
+        return row["url"] if row else ""
+    finally:
+        conn.close()
+
+
+def save_app_website(app: str, url: str):
+    conn = get_connection()
+    try:
+        with conn:
+            conn.execute("INSERT OR REPLACE INTO app_websites (app, url) VALUES (?, ?)", (app, url))
+    finally:
+        conn.close()
 
 
 def load_memory() -> dict:

@@ -1,0 +1,23 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+python-multipart>=0.0.18,<1
+python-dotenv>=1,<2
+langgraph>=0.3,<1
+langchain-openai>=0.3,<1
+apscheduler>=3.10,<4
+SpeechRecognition>=3.10,<4
+pydub==0.25.1
+edge-tts>=7,<8
+numpy>=1.26,<3
+psutil>=5.9,<8
+requests>=2.32,<3
+duckduckgo-search>=7,<9
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+playwright>=1.50,<2
+pyautogui==0.9.54
+pygetwindow==0.0.9
+Pillow>=10,<13
+pywin32>=308; sys_platform == "win32"
+telethon>=1.36,<2
+pywhatkit==5.4

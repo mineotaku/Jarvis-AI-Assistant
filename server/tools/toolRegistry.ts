@@ -2,12 +2,13 @@ import { exec, execSync, spawn } from "child_process";
 import fs from "fs";
 import path from "path";
 import { searchDuckDuckGo } from "../utils/searchDuckDuckGo";
-import { getPythonBackendUrl } from "../config";
+import { backendFetch } from "../config";
 
 export interface ToolResult {
   success: boolean;
   message: string;
   data?: any;
+  pendingApp?: string;
 }
 
 export interface ToolDefinition {
@@ -19,10 +20,39 @@ export interface ToolDefinition {
 
 const workspacePath = path.join(process.cwd(), "workspace");
 
+export function workspaceFile(name: string): string {
+  const target = path.resolve(workspacePath, name.trim() === "workspace" ? "." : name.trim());
+  const relative = path.relative(workspacePath, target);
+  if (relative.split(path.sep)[0] === ".." || path.isAbsolute(relative)) throw new Error("Path outside workspace.");
+  let current = workspacePath;
+  for (const component of ["", ...relative.split(path.sep)]) {
+    current = path.join(current, component);
+    if (fs.lstatSync(current, { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error("Linked paths are restricted.");
+  }
+  return target;
+}
+
 const tools: Record<string, ToolDefinition> = {};
 
 export function registerTool(tool: ToolDefinition) {
-  tools[tool.name] = tool;
+  if (!tool.name.startsWith("file_")) {
+    tools[tool.name] = tool;
+    return;
+  }
+  tools[tool.name] = { ...tool, execute: async params => {
+    try {
+      const paths = { ...params };
+      for (const key of ["path", "source", "destination"]) {
+        if (typeof params[key] === "string" && params[key].trim()) {
+          paths[key] = workspaceFile(params[key]);
+        }
+      }
+      if (tool.name === "file_scan" && !paths.path) paths.path = workspacePath;
+      return await tool.execute(paths);
+    } catch (error) {
+      return { success: false, message: String(error) };
+    }
+  } };
 }
 
 export function getTool(name: string): ToolDefinition | undefined {
@@ -41,6 +71,16 @@ export function getToolsForLLM(): string {
       parameters: t.parameters,
     }))
   );
+}
+
+async function openWebUrl(value: string) {
+  const url = new URL(value);
+  if (!["https:", "http:"].includes(url.protocol)) throw new Error("Expected a web URL.");
+  await new Promise<void>((resolve, reject) => {
+    const proc = spawn("explorer.exe", [url.href], { detached: true, stdio: "ignore" });
+    proc.once("error", reject);
+    proc.once("spawn", () => { proc.unref(); resolve(); });
+  });
 }
 
 const memoryStore: Record<string, string> = {};
@@ -73,14 +113,13 @@ registerTool({
     if (!appName) return { success: false, message: "No application name provided." };
     try {
       // Forward to Python backend for robust existence checking and web fallbacks
-      const backendUrl = getPythonBackendUrl();
-      const res = await fetch(`${backendUrl}/api/app/control`, {
+      const res = await backendFetch("/api/app/control", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ app_name: appName, action: "launch" })
       });
       const data = await res.json();
-      return { success: data.success, message: data.message };
+      return { success: data.success, message: data.message, pendingApp: data.pendingApp };
     } catch (e: any) {
       return { success: false, message: `Failed to launch "${appName}": ${e.message}` };
     }
@@ -100,8 +139,7 @@ registerTool({
     const appName = (params.app_name || "").replace(/[^a-zA-Z0-9\s.\-]/g, "").trim();
     if (!appName) return { success: false, message: "No application name provided." };
     try {
-      const backendUrl = getPythonBackendUrl();
-      const res = await fetch(`${backendUrl}/api/app/control`, {
+      const res = await backendFetch("/api/app/control", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ app_name: appName, action: "close" })
@@ -111,28 +149,6 @@ registerTool({
     } catch (e: any) {
       return { success: false, message: `Failed to connect to Python backend for closing: ${e.message}` };
     }
-  },
-});
-
-// ============================================================
-// TOOL: shell_exec
-// ============================================================
-registerTool({
-  name: "shell_exec",
-  description: "Executes a shell command and returns stdout/stderr. Use for any system operation not covered by other tools.",
-  parameters: [
-    { name: "command", type: "string", description: "Full shell command to execute", required: true },
-  ],
-  execute: async (params) => {
-    const command = (params.command || "").trim();
-    if (!command) return { success: false, message: "No command provided." };
-    return new Promise((resolve) => {
-      exec(command, { timeout: 10000, maxBuffer: 1024 * 500 }, (error, stdout, stderr) => {
-        const out = (stdout + (stderr ? "\nSTDERR: " + stderr : "")).slice(0, 2000);
-        if (error && !stdout) resolve({ success: false, message: `Command failed: ${error.message}. ${stderr.slice(0, 500)}`, data: out });
-        else resolve({ success: true, message: "Command executed.", data: out });
-      });
-    });
   },
 });
 
@@ -149,17 +165,10 @@ registerTool({
     const action = (params.action || "").toLowerCase().trim();
     switch (action) {
       case "lock":
-        exec("rundll32.exe user32.dll,LockWorkStation");
-        return { success: true, message: "Workstation locked, sir." };
       case "shutdown":
-        exec("shutdown /s /t 10");
-        return { success: true, message: "System shutdown initiated. 10 second grace period." };
       case "restart":
-        exec("shutdown /r /t 10");
-        return { success: true, message: "System restart initiated. Back shortly." };
       case "logout":
-        exec("shutdown /l");
-        return { success: true, message: "Signing out." };
+        return { success: false, message: "This action requires the Python assistant and desktop approval." };
       case "volume_up":
         execSync("powershell -Command \"(New-Object -ComObject WScript.Shell).SendKeys([char]175)\"");
         return { success: true, message: "Volume increased." };
@@ -383,8 +392,7 @@ registerTool({
     const url = (params.url || "").trim();
     if (!url) return { success: false, message: "No URL provided." };
     try {
-      const proc = spawn("cmd", ["/c", "start", "", url], { detached: true, stdio: "ignore" });
-      proc.unref();
+      await openWebUrl(url);
       return { success: true, message: `Opened ${url} in browser.` };
     } catch (e: any) {
       return { success: false, message: `Failed to open URL: ${e.message}` };
@@ -500,18 +508,19 @@ registerTool({
     const action = (params.action || "").toLowerCase().trim();
     const title = (params.title || "").trim();
     if (!action || !title) return { success: false, message: "Both action and title required." };
-    const ps = `powershell -Command "$w = Get-Process | Where-Object { $_.MainWindowTitle -like '*${title}*' -and $_.MainWindowTitle -ne '' } | Select-Object -First 1; if ($w) { $h = $w.MainWindowHandle; Add-Type -AssemblyName System.Windows.Forms; $api = Add-Type -Name Win -Namespace PInvoke -PassThru -MemberDefinition '[DllImport(\"user32.dll\")] public static extern bool ShowWindow(IntPtr h, int n);'; switch ('${action}') { 'minimize' { $api::ShowWindow($h, 6) } 'maximize' { $api::ShowWindow($h, 3) } 'restore' { $api::ShowWindow($h, 9) } 'close' { $w.CloseMainWindow() | Out-Null } 'focus' { $api::ShowWindow($h, 9); $api::ShowWindow($h, 5) } default { 'unknown' } }; 'OK' } else { 'NOT_FOUND' }"`;
     try {
-      const out = execSync(ps, { timeout: 8000, encoding: "utf-8" }).trim();
-      if (out === "NOT_FOUND") return { success: false, message: `No window matching "${title}" found.` };
-      return { success: true, message: `${action} on "${title}" executed.` };
-    } catch (e: any) {
-      return { success: false, message: `Window control failed: ${e.message}` };
+      const response = await backendFetch("/api/window/control", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action, title })
+      });
+      const data = await response.json();
+      return { success: response.ok && data.success, message: data.message || data.detail || "Window action failed." };
+    } catch {
+      return { success: false, message: "Window controls require the Python service." };
     }
-  },
+  }
 });
 
-// ============================================================
 // TOOL: news_summary — Search and summarize news
 // ============================================================
 registerTool({
@@ -559,9 +568,8 @@ registerTool({
     if (!query) return { success: false, message: "No YouTube query provided." };
     const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(query)}`;
     try {
-      const proc = spawn("cmd", ["/c", "start", "", url], { detached: true, stdio: "ignore" });
-      proc.unref();
-      return { success: true, message: `YouTube opened with search: "${query}". The latest videos should be at the top of the results, sir.` };
+      await openWebUrl(url);
+      return { success: true, message: `YouTube opened with search: "${query}". ` };
     } catch (e: any) {
       return { success: false, message: `Failed to open YouTube: ${e.message}` };
     }

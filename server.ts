@@ -1,6 +1,6 @@
 import express from "express";
 import path from "path";
-import { createServer as createViteServer } from "vite";
+
 
 import configRoutes from "./server/routes/config";
 import systemRoutes from "./server/routes/system";
@@ -20,6 +20,18 @@ async function startServer() {
   const app = express();
   const PORT = parseInt(process.env.PORT || "3000", 10);
 
+  const hosts = new Set(["localhost", "127.0.0.1"].map(host => host + ":" + PORT));
+  app.use((req, res, next) => {
+    const host = req.headers.host || "";
+    if (!hosts.has(host) || (req.headers.origin && req.headers.origin !== "http://" + host)) {
+      return res.status(403).json({ error: "Local client required." });
+    }
+    if (req.path.startsWith("/api/") && req.method === "POST" &&
+        !req.is("application/json") && !(req.path === "/api/transcribe" && req.is("multipart/form-data"))) {
+      return res.sendStatus(415);
+    }
+    next();
+  });
   app.use(express.json({ limit: "2mb" }));
 
   // Health endpoint for Electron startup wait-on check
@@ -36,13 +48,14 @@ async function startServer() {
 
   // Vite middleware for development
   if (process.env.NODE_ENV !== "production") {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), 'dist');
+    const distPath = process.env.JARVIS_DIST_DIR || path.join(process.cwd(), 'dist');
     app.use(express.static(distPath));
     app.get('*', (req, res) => {
       res.sendFile(path.join(distPath, 'index.html'));

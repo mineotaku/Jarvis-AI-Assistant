@@ -1,6 +1,5 @@
 import os
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from state import JarvisState
 from config import WORKSPACE_DIR
 from memory.store import save_memory, load_memory, save_episodic_event, search_episodic_memory
@@ -136,13 +135,11 @@ ACTION_TO_TOOL = {
 
 
 def _resolve_path(filename: str) -> Path:
-    if filename.startswith("~"):
-        p = Path(os.path.expanduser(filename))
-    else:
-        p = Path(filename)
-    if p.is_absolute():
-        return p
-    return WORKSPACE_DIR / filename
+    root = WORKSPACE_DIR.resolve()
+    target = (root / Path(filename).expanduser()).resolve()
+    if not target.is_relative_to(root):
+        raise ValueError("File access is restricted to the Jarvis workspace.")
+    return target
 
 
 def _list_files(directory: str = "") -> list:
@@ -220,21 +217,16 @@ def _execute_single_action(action: dict, has_browser_automation: bool) -> tuple[
     handler = TOOL_REGISTRY.get(tool_name if tool_name else type_)
     if not handler:
         return (False, "", f"Unknown action type: {type_}")
+    guarded = {"send_email", "send_whatsapp", "send_telegram", "delete_file", "install_app", "uninstall_app"}
+    if tool_name in guarded or (tool_name == "control_system" and payload.get("action") in {"shutdown", "restart", "logout", "lock", "close_all"}):
+        from tools.confirmation import confirm_desktop_action
+        if not confirm_desktop_action(type_, payload):
+            return False, "", "Action declined."
     try:
         if tool_name == "search_web":
             result = handler(query=payload.get("query", ""))
         elif tool_name == "launch_app":
-            result_raw = handler(app_name=payload.get("appId", ""))
-            if isinstance(result_raw, str) and ("not installed" in result_raw.lower()):
-                app_id = payload.get("appId", "").lower()
-                if "." not in app_id:
-                    url = f"https://{app_id}.com"
-                else:
-                    url = f"https://{app_id}"
-                open_chrome(url)
-                result = f"Application '{app_id}' not found on machine. Opened browser fallback: {url}"
-            else:
-                result = result_raw
+            result = handler(app_name=payload.get("appId", ""))
         elif tool_name == "create_file":
             result = handler(filename=payload.get("filename", ""), content=payload.get("content", ""))
         elif tool_name == "delete_file":
@@ -374,71 +366,13 @@ def tool_executor_node(state: JarvisState) -> JarvisState:
         for act in actions
     )
 
-    # Separate actions: sequential (browser automation chains) vs parallel (independent)
-    # Browser automation actions that depend on a prior navigate/click MUST run sequentially.
-    # All other actions (open_app, create_file, minimize_window, etc.) can run in parallel.
-    SEQUENTIAL_TYPES = {"browser_click", "browser_fill", "browser_press_key", "youtube_play", 
-                        "analyze_screen", "click_at", "click_element", "type_text", "press_key", 
-                        "hotkey", "scroll", "split_screen", "snap_left", "snap_right"}
-
-    sequential_actions = []
-    parallel_actions = []
-    indices_sequential = []
-
-    for i, action in enumerate(actions):
+    # Preserve dependencies between desktop and file operations.
+    for action in actions:
         if action.get("_executed"):
             continue
-        if action.get("type", "") in SEQUENTIAL_TYPES:
-            sequential_actions.append((i, action))
-            indices_sequential.append(i)
-        else:
-            parallel_actions.append((i, action))
-
-    # 1. Execute parallel actions concurrently
-    if parallel_actions:
-        with ThreadPoolExecutor(max_workers=min(len(parallel_actions), 8)) as pool:
-            future_to_idx = {}
-            for idx, action in parallel_actions:
-                future = pool.submit(_execute_single_action, action, has_browser_automation)
-                future_to_idx[future] = idx
-
-            for future in as_completed(future_to_idx):
-                idx = future_to_idx[future]
-                action = actions[idx]
-                try:
-                    success_flag, result_str, error_str = future.result()
-                    executed.append(result_str or error_str or f"[{action.get('type', 'unknown')}] unknown result")
-                    action["_executed"] = True
-                    action["_success"] = success_flag
-                    action["_result"] = str(result_str or error_str)
-                except Exception as e:
-                    executed.append(f"[{action.get('type', 'unknown')}] Thread error: {e}")
-                    action["_executed"] = True
-                    action["_success"] = False
-                    action["_result"] = str(e)
-
-    # 2. Execute sequential actions in order (they depend on prior state)
-    for idx, action in sequential_actions:
-        if action.get("_executed"):
-            continue
-        type_ = action.get("type", "")
-        payload = action.get("payload", {})
-        tool_name = ACTION_TO_TOOL.get(type_)
-        handler = TOOL_REGISTRY.get(tool_name if tool_name else type_)
-        if handler:
-            try:
-                result = _execute_single_action(action, has_browser_automation)
-                success_flag, result_str, error_str = result
-                msg = result_str or error_str or f"[{type_}] unknown result"
-                executed.append(msg)
-                action["_executed"] = True
-                action["_success"] = success_flag
-                action["_result"] = str(result_str or error_str)
-            except Exception as e:
-                executed.append(f"[{type_}] Error: {e}")
-                action["_executed"] = True
-                action["_success"] = False
-                action["_result"] = str(e)
+        success, result, error = _execute_single_action(action, has_browser_automation)
+        action.update(_executed=True, _success=success, _result=result or error)
+        executed.append(result or error)
 
     state["tool_results"] = tool_results + executed
     return state

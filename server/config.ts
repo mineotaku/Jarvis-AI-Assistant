@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import modelDefaults from "../jarvis-python/model-defaults.json";
 import dotenv from "dotenv";
 
 dotenv.config();
@@ -57,9 +58,24 @@ export function saveEnvValue(key: string, value: string): void {
   const escaped = escapeRegex(key);
   const regex = new RegExp(`^${escaped}=.*$`, "m");
   if (regex.test(content)) {
-    content = content.replace(regex, `${key}="${value}"`);
+    content = content.replace(regex, () => `${key}="${value}"`);
   } else {
     content += `\n${key}="${value}"\n`;
   }
   fs.writeFileSync(localEnvPath, content.trim() + "\n", "utf-8");
+}
+
+export function backendFetch(endpoint: string, options: RequestInit = {}) {
+  const headers = new Headers(options.headers);
+  if (endpoint !== "/api/health") {
+    headers.set("x-jarvis-token", fs.readFileSync(path.join(process.cwd(), ".jarvis-token"), "utf8"));
+  }
+  return fetch(new URL(endpoint, getPythonBackendUrl()), {
+    signal: AbortSignal.timeout(15000), ...options, headers, redirect: "error"
+  });
+}
+
+export function getNvidiaModel(): string {
+  const selected = getEnvValue("NVIDIA_MODEL").trim();
+  return selected && !modelDefaults.legacyText.includes(selected) ? selected : modelDefaults.text;
 }

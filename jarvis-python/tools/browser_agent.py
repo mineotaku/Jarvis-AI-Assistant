@@ -6,6 +6,7 @@ import queue
 import threading
 import urllib.parse
 from pathlib import Path
+from config import MEMORY_DB_PATH
 
 try:
     from playwright.sync_api import sync_playwright
@@ -72,68 +73,22 @@ class BrowserAgent:
         if not sync_playwright:
             raise Exception("Playwright module not found or import failed.")
 
-        try:
-            self._launch_internal()
-            return True
-        except Exception as e:
-            if "playwright install" in str(e).lower() or "not found" in str(e).lower():
-                print("[BROWSER] Playwright browser binaries missing. Auto-installing Chromium...")
-                try:
-                    env_dir = Path(__file__).resolve().parent.parent.parent / "jarvis_env"
-                    playwright_bin = env_dir / "Scripts" / "playwright.exe"
-                    if playwright_bin.exists():
-                        subprocess.run([str(playwright_bin), "install", "chromium"], capture_output=True, text=True, timeout=90)
-                    else:
-                        subprocess.run(["playwright", "install", "chromium"], shell=True, capture_output=True, text=True, timeout=90)
-                    self._launch_internal()
-                    return True
-                except Exception as ex:
-                    raise Exception(f"Launch error: {e}. Auto-install failed: {ex}")
-            raise e
+        self._launch_internal()
+        return True
 
     def _launch_internal(self):
         self.pw = sync_playwright().start()
-
-        user_profile_dir = os.environ.get("LOCALAPPDATA", "")
-        default_user_data_dir = os.path.join(user_profile_dir, "Google", "Chrome", "User Data") if user_profile_dir else ""
-        fallback_user_data_dir = str(Path(__file__).resolve().parent.parent / "memory" / "chrome_profile")
-
-        # 1. Try to connect to an already running debug-enabled Chrome first
+        profile = str(MEMORY_DB_PATH.parent / "chrome_profile")
+        options = dict(user_data_dir=profile, headless=False, no_viewport=True)
         try:
-            self.browser = self.pw.chromium.connect_over_cdp("http://localhost:9222")
-            if self.browser.contexts:
-                self.context = self.browser.contexts[0]
-                self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
-                print("[BROWSER] Connected to running Chrome instance via CDP.")
-                return
+            self.context = self.pw.chromium.launch_persistent_context(channel="chrome", **options)
         except Exception:
-            pass
-
-        # 2. Try to launch Chrome using the default User Data directory
-        if default_user_data_dir and os.path.isdir(default_user_data_dir):
             try:
-                self.context = self.pw.chromium.launch_persistent_context(
-                    user_data_dir=default_user_data_dir,
-                    channel="chrome",
-                    headless=False,
-                    args=["--start-maximized", "--disable-notifications"],
-                    no_viewport=True
-                )
-                self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
-                print("[BROWSER] Launched Chrome using default profile.")
-                return
-            except Exception as e:
-                print(f"[BROWSER] Failed to launch with default profile (possibly in use): {e}")
-
-        # 3. Fallback to the dedicated profile
-        print("[BROWSER] Launching fallback Chrome with dedicated profile...")
-        self.context = self.pw.chromium.launch_persistent_context(
-            user_data_dir=fallback_user_data_dir,
-            channel="chrome",
-            headless=False,
-            args=["--start-maximized", "--disable-notifications"],
-            no_viewport=True
-        )
+                self.context = self.pw.chromium.launch_persistent_context(**options)
+            except Exception:
+                self.pw.stop()
+                self.pw = None
+                raise
         self.page = self.context.pages[0] if self.context.pages else self.context.new_page()
 
     def stop(self):

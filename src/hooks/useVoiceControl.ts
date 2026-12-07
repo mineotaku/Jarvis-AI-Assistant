@@ -14,6 +14,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 
 interface VoiceControlOptions {
   onCommand: (command: string) => void;
+  onSessionEnd?: () => void;
   addLog: (msg: string) => void;
   onVolumeChange?: (volume: number) => void;
   onAlert?: (msg: string) => void;
@@ -23,9 +24,13 @@ interface VoiceControlOptions {
 
 type JarvisState = "idle" | "listening" | "thinking" | "speaking";
 
+export function isConversationEnd(text: string) {
+  return /^(?:thank you(?: very much)?|thanks|bye(?: bye)?|goodbye|good bye|standby|go to sleep|sleep|stop listening|that is all|deactivate)(?: jarvis)?$/.test(
+    text.toLowerCase().replace(/[.,!?]/g, " ").replace(/\s+/g, " ").trim()
+  );
+}
+
 const WAKE_WORDS = ["hey jarvis", "jarvis", "hey there", "wake up"];
-const SILENCE_TIMEOUT_MS = 1000;
-const CONVERSATION_TIMEOUT_MS = 20000;
 const TTS_SAFETY_TIMEOUT_MS = 15000;
 const STANDBY_CAPTION_MS = 3000;
 const PYTHON_HEALTH_POLL_MS = 30000;
@@ -69,17 +74,19 @@ async function probePythonBackend(backendUrl: string): Promise<boolean> {
   }
 }
 
-export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, onStreamEvent, onPythonOnline }: VoiceControlOptions) {
+export function useVoiceControl({ onCommand, onSessionEnd, addLog, onVolumeChange, onAlert, onStreamEvent, onPythonOnline }: VoiceControlOptions) {
   const [jarvisState, setJarvisState] = useState<JarvisState>("idle");
   const [voiceActive, setVoiceActive] = useState(true);
   const [muted, setMuted] = useState(false);
   const [interimText, setInterimText] = useState("");
   const [pythonOnline, setPythonOnline] = useState(false);
-  const [backendUrl, setBackendUrl] = useState("http://127.0.0.1:8000");
+  const [backendUrl, setBackendUrl] = useState("");
 
   const stateRef = useRef<JarvisState>("idle");
   const voiceActiveRef = useRef(voiceActive);
   const mutedRef = useRef(muted);
+  const onSessionEndRef = useRef(onSessionEnd);
+  useEffect(() => { onSessionEndRef.current = onSessionEnd; }, [onSessionEnd]);
   const onCommandRef = useRef(onCommand);
   const onVolumeRef = useRef(onVolumeChange);
   const onAlertRef = useRef(onAlert);
@@ -89,8 +96,6 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
   const pythonOnlineRef = useRef(false);
 
   // Timers
-  const silenceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const sessionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const ttsSafetyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const standbyFadeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const healthPollRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -161,11 +166,11 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
   // Probe Python backend and decide engine mode
   useEffect(() => {
     let cancelled = false;
+    if (!backendUrl) return;
     let lastResult = false;
 
     const probe = async () => {
-      const url = backendUrlRef.current;
-      const online = await probePythonBackend(url);
+      const online = await probePythonBackend(backendUrl);
       if (cancelled) return;
       if (online !== lastResult) {
         lastResult = online;
@@ -190,7 +195,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       cancelled = true;
       if (healthPollRef.current) { clearInterval(healthPollRef.current); healthPollRef.current = null; }
     };
-  }, [addLog]);
+  }, [addLog, backendUrl]);
 
   const setState = useCallback((s: JarvisState) => {
     stateRef.current = s;
@@ -201,25 +206,17 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
   }, []);
 
   const clearAllTimers = useCallback(() => {
-    if (silenceTimerRef.current) { clearTimeout(silenceTimerRef.current); silenceTimerRef.current = null; }
+
     if (standbyFadeRef.current) { clearTimeout(standbyFadeRef.current); standbyFadeRef.current = null; }
   }, []);
-
-  const resetSessionTimer = useCallback(() => {
-    if (sessionTimerRef.current) clearTimeout(sessionTimerRef.current);
-    if (!sessionActiveRef.current) return;
-    sessionTimerRef.current = setTimeout(() => {
-      addLog("[SESSION] Conversation standby mode active.");
-      sessionActiveRef.current = false;
-      setState("idle");
-    }, CONVERSATION_TIMEOUT_MS);
-  }, [addLog, setState]);
 
   const playWakeBeep = useCallback(() => {
     try {
       const Ctx = window.AudioContext || (window as any).webkitAudioContext;
       if (!Ctx) return;
-      const ctx = new Ctx();
+      if (mutedRef.current) return;
+      const ctx = audioCtxRef.current || new Ctx();
+      const temporary = ctx !== audioCtxRef.current;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
@@ -229,13 +226,14 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
       osc.connect(gain);
       gain.connect(ctx.destination);
+      osc.onended = () => { osc.disconnect(); gain.disconnect(); if (temporary) void ctx.close(); };
       osc.start();
       osc.stop(ctx.currentTime + 0.12);
     } catch (_) { /* silent */ }
   }, []);
 
   const dispatchCommand = useCallback((text: string) => {
-    const trimmed = text.trim();
+    const trimmed = text.trim().replace(/^(?:hey jarvis|jarvis|hey there|wake up)\b[,.!?\s]*/i, "").trim();
     if (!trimmed) {
       if (stateRef.current === "listening") {
         setInterimText("");
@@ -246,30 +244,22 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
     if (commandFiredRef.current) return;
     commandFiredRef.current = true;
 
-    // Detect goodbye/disengage phrases to gracefully end conversation mode
-    const goodbyePhrases = ["standby", "go to sleep", "sleep", "stop listening", "thank you", "goodbye", "that is all", "deactivate"];
-    const textLower = trimmed.toLowerCase();
-    const isGoodbye = goodbyePhrases.some(p => textLower === p || textLower.startsWith(p));
-    
-    // Always end the active listening session after a command to prevent looping
-    sessionActiveRef.current = false;
-    if (sessionTimerRef.current) { clearTimeout(sessionTimerRef.current); sessionTimerRef.current = null; }
-    
-    if (isGoodbye) {
-      addLog("[SESSION] Goodbye detected. Closing conversation session.");
+    if (isConversationEnd(trimmed)) {
+      sessionActiveRef.current = false;
+      commandFiredRef.current = false;
+      clearAllTimers();
+      setInterimText("");
+      setState("idle");
+      onSessionEndRef.current?.();
+      return;
     }
 
     clearAllTimers();
     setInterimText("");
     lastDispatchRef.current = trimmed;
     
-    // Stop capturing during execution
-    if (useWebSocketModeRef.current) {
-      // Keep socket open but python ignores VAD during speaking/thinking
-    } else {
-      if (recognitionRef.current) {
-        try { recognitionRef.current.abort(); } catch (_) {}
-      }
+    if (!useWebSocketModeRef.current && recognitionRef.current) {
+      try { recognitionRef.current.abort(); } catch (_) {}
     }
 
     setState("thinking");
@@ -289,7 +279,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
 
       if (sessionActiveRef.current) {
         setState("listening");
-        resetSessionTimer();
+        playWakeBeep();
       } else {
         setState("idle");
       }
@@ -312,6 +302,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
     const audioUrl = `${pythonUrl}/api/tts?text=${encodeURIComponent(text)}&voice=en-US-AriaNeural`;
     const audio = new Audio(audioUrl);
 
+    setState("speaking");
     let ttsDone = false;
 
     const tryFallback = () => {
@@ -353,7 +344,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       console.error("Audio playback error:", e);
       tryFallback();
     });
-  }, [setState, resetSessionTimer]);
+  }, [setState, playWakeBeep]);
 
   const checkWakeWord = useCallback((text: string): { matched: boolean; commandPart: string } => {
     const lower = text.toLowerCase();
@@ -390,6 +381,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       return;
     }
 
+    if (!backendUrl) return;
     let cancelled = false;
 
     const setupEngine = async () => {
@@ -413,18 +405,17 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
 
           ws.onmessage = (event) => {
             try {
+              if (cancelled) return;
               const msg = JSON.parse(event.data);
               const currentState = stateRef.current;
 
               if (msg.type === "vad") {
                 if (msg.status === "speech_start") {
                   setInterimText("Listening...");
-                  resetSessionTimer();
                 } else if (msg.status === "speech_end") {
                   setInterimText("Processing vocal matrix...");
-                  resetSessionTimer();
                 }
-              } else if (msg.type === "wake") {
+              } else if (msg.type === "wake" && currentState === "idle") {
                 playWakeBeep();
                 addLog("[WAKE] Wake word triggered!");
                 sessionActiveRef.current = true;
@@ -434,13 +425,10 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
                   dispatchCommand(msg.command);
                 } else {
                   setState("listening");
-                  resetSessionTimer();
-                  const greets = ["Yes, sir?", "At your disposal, sir.", "Vocal synapse active."];
-                  speakReply(greets[Math.floor(Math.random() * greets.length)]);
+
                 }
-              } else if (msg.type === "command") {
+              } else if (msg.type === "command" && currentState === "listening") {
                 addLog(`[VAD] Vocal final segment: "${msg.text}"`);
-                resetSessionTimer();
                 dispatchCommand(msg.text);
               } else if (msg.type === "alert") {
                 if (onAlertRef.current) {
@@ -461,7 +449,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
           };
 
           ws.onclose = () => {
-            if (!cancelled) addLog("[VOICE] Streaming connection disconnected.");
+            if (!cancelled) { addLog("[VOICE] Switching to browser recognition."); setUseWebSocketMode(false); }
           };
 
           // Capture microphone stream
@@ -599,7 +587,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
               if (standbyFadeRef.current) clearTimeout(standbyFadeRef.current);
               standbyFadeRef.current = setTimeout(() => setInterimText(""), STANDBY_CAPTION_MS);
 
-              const { matched, commandPart } = checkWakeWord(text);
+              const { matched, commandPart } = checkWakeWord(final.trim() || text);
               if (matched) {
                 if (standbyFadeRef.current) { clearTimeout(standbyFadeRef.current); standbyFadeRef.current = null; }
                 playWakeBeep();
@@ -608,12 +596,11 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
                 commandFiredRef.current = false;
                 setInterimText("");
 
-                if (commandPart) {
+                if (final.trim() && commandPart) {
                   addLog(`[WAKE] Inline execute: "${commandPart}"`);
                   dispatchCommand(commandPart);
                 } else {
                   setState("listening");
-                  resetSessionTimer();
                   addLog("[LISTENING] Active vocal target tracking.");
                 }
               }
@@ -626,20 +613,8 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
               if (!text) return;
 
               setInterimText(text);
-              resetSessionTimer();
+              if (final.trim()) dispatchCommand(final.trim());
 
-              if (silenceTimerRef.current) { clearTimeout(silenceTimerRef.current); silenceTimerRef.current = null; }
-
-              if (final && final.trim()) {
-                dispatchCommand(final.trim());
-                return;
-              }
-
-              silenceTimerRef.current = setTimeout(() => {
-                if (stateRef.current === "listening" && !commandFiredRef.current && text.trim()) {
-                  dispatchCommand(text.trim());
-                }
-              }, SILENCE_TIMEOUT_MS);
             }
           };
 
@@ -677,7 +652,6 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       cancelled = true;
       if (volumeRafRef.current) { cancelAnimationFrame(volumeRafRef.current); volumeRafRef.current = 0; }
       if (volumeIntervalRef.current) { clearInterval(volumeIntervalRef.current); volumeIntervalRef.current = null; }
-      if (healthPollRef.current) { clearInterval(healthPollRef.current); healthPollRef.current = null; }
       if (recognitionRef.current) {
         try { recognitionRef.current.abort(); } catch (_) {}
       }
@@ -686,16 +660,14 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       if (streamRef.current) { streamRef.current.getTracks().forEach((t) => t.stop()); streamRef.current = null; }
       if (audioCtxRef.current) { audioCtxRef.current.close().catch(() => {}); audioCtxRef.current = null; }
       clearAllTimers();
-      if (sessionTimerRef.current) clearTimeout(sessionTimerRef.current);
-      if (ttsSafetyRef.current) clearTimeout(ttsSafetyRef.current);
     };
-  }, [voiceActive, useWebSocketMode]);
+  }, [voiceActive, useWebSocketMode, backendUrl]);
 
   const toggleVoiceControl = useCallback(() => {
     const next = !voiceActive;
     setVoiceActive(next);
     addLog(next ? "[SYSTEM] Vocal capture cores initialized." : "[SYSTEM] Vocal capture standby.");
-    if (!next) setState("idle");
+    if (!next) { sessionActiveRef.current = false; commandFiredRef.current = false; onSessionEndRef.current?.(); setState("idle"); }
   }, [voiceActive, addLog, setState]);
 
   const toggleMute = useCallback(() => {
@@ -720,13 +692,13 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       sessionActiveRef.current = true;
       commandFiredRef.current = false;
       setState("listening");
-      resetSessionTimer();
     } else if (jarvisState === "listening") {
       if (interimText.trim() && interimText !== "Listening...") {
         addLog(`[WAKE] Manual dispatch force lock: "${interimText}"`);
         dispatchCommand(interimText);
       } else {
         sessionActiveRef.current = false;
+        onSessionEndRef.current?.();
         clearAllTimers();
         setState("idle");
         setInterimText("");
@@ -734,8 +706,8 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       }
     } else {
       sessionActiveRef.current = false;
+      onSessionEndRef.current?.();
       clearAllTimers();
-      if (sessionTimerRef.current) clearTimeout(sessionTimerRef.current);
       if (ttsSafetyRef.current) clearTimeout(ttsSafetyRef.current);
       if (window.speechSynthesis) window.speechSynthesis.cancel();
       setInterimText("");
@@ -743,7 +715,7 @@ export function useVoiceControl({ onCommand, addLog, onVolumeChange, onAlert, on
       setState("idle");
       addLog("[SYSTEM] Cores standby.");
     }
-  }, [voiceActive, jarvisState, toggleVoiceControl, playWakeBeep, addLog, setState, clearAllTimers, resetSessionTimer, interimText, dispatchCommand]);
+  }, [voiceActive, jarvisState, toggleVoiceControl, playWakeBeep, addLog, setState, clearAllTimers, interimText, dispatchCommand]);
 
   return {
     jarvisState,

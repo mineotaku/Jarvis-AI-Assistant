@@ -1,7 +1,7 @@
 {
   "name": "jarvis-virtual-os",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.2.0",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -9,10 +9,11 @@
     "dev:python": "cd jarvis-python && ..\\jarvis_env\\Scripts\\python main.py",
     "dev:electron": "concurrently --kill-others \"tsx server.ts\" \"wait-on http://localhost:3000 && electron .\"",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "build:electron": "npm run build && electron-builder --win --x64",
-    "start": "electron .",
+    "build:electron": "npm run build && node node_modules/electron/install.js && electron-builder --win --x64",
+    "start": "npm run dev:electron",
     "clean": "powershell -Command \"Remove-Item -Recurse -Force dist -ErrorAction SilentlyContinue\"",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "dev:full": "concurrently --kill-others --names python,node,desktop \"npm run dev:python\" \"npm run dev\" \"wait-on --timeout 120000 http-get://127.0.0.1:8000/api/health http-get://127.0.0.1:3000/api/health && node electron/open-browser.cjs\""
   },
   "build": {
     "appId": "com.jarvis.virtual-os",
@@ -23,8 +24,6 @@
     "files": [
       "dist/**/*",
       "electron/**/*",
-      "jarvis-python/**/*",
-      "workspace/**/*",
       "package.json"
     ],
     "extraResources": [
@@ -32,40 +31,35 @@
         "from": "jarvis-python",
         "to": "jarvis-python",
         "filter": [
-          "**/*"
+          "**/*.py",
+          "requirements.txt",
+          "model-defaults.json",
+          "brain/model.joblib"
         ]
+      },
+      {
+        "from": "electron/Setup-Python.bat",
+        "to": "Setup-Python.bat"
       }
     ],
     "win": {
       "target": [
         "nsis"
       ],
-      "icon": "electron/icon.png"
+      "icon": "electron/icon.ico"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true
-    }
+    },
+    "electronDist": "node_modules/electron/dist"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
-    "@react-three/postprocessing": "^3.0.4",
-    "@tailwindcss/vite": "^4.1.14",
-    "@types/three": "^0.185.1",
-    "@vitejs/plugin-react": "^5.0.4",
     "dotenv": "^17.2.3",
-    "electron": "^43.2.0",
     "express": "^4.21.2",
-    "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
-    "multer": "^2.2.0",
-    "react": "^19.0.1",
-    "react-dom": "^19.0.1",
-    "three": "^0.185.1",
-    "vite": "^6.2.3"
+    "multer": "^2.2.0"
   },
   "devDependencies": {
     "@types/express": "^4.17.21",
@@ -79,6 +73,24 @@
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",
     "typescript": "~5.8.2",
-    "wait-on": "^9.0.10"
-  }
+    "wait-on": "^9.0.10",
+    "electron": "^43.2.0",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@react-three/postprocessing": "^3.0.4",
+    "@tailwindcss/vite": "^4.1.14",
+    "@types/three": "^0.185.1",
+    "@vitejs/plugin-react": "^5.0.4",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "three": "^0.185.1",
+    "vite": "^6.2.3"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "description": "Local Windows voice and desktop assistant",
+  "author": "Jarvis contributors"
 }

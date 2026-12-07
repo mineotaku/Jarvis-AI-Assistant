@@ -9,7 +9,7 @@ from pathlib import Path
 
 def train_intent_classifier(dataset_path: str):
     """
-    Fine-tunes the 'nwhite-systems/nwhite-ai-operations-intent-classifier' text classification model.
+    Fine-tunes the 'answerdotai/ModernBERT-base' text classification model.
     """
     try:
         from transformers import AutoModelForSequenceClassification, AutoTokenizer, Trainer, TrainingArguments
@@ -24,7 +24,7 @@ def train_intent_classifier(dataset_path: str):
     dataset = load_dataset("json", data_files=dataset_path)
     
     # Initialize tokenizer and model
-    model_id = "nwhite-systems/nwhite-ai-operations-intent-classifier"
+    model_id = "answerdotai/ModernBERT-base"
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     model = AutoModelForSequenceClassification.from_pretrained(model_id)
     
@@ -54,7 +54,7 @@ def train_intent_classifier(dataset_path: str):
 
 def train_os_generator(dataset_path: str):
     """
-    Fine-tunes the 'agent-forge/forge-operating-system' generation model using LoRA.
+    Fine-tunes the 'Qwen/Qwen3-0.6B' generation model using LoRA.
     """
     try:
         from transformers import AutoModelForCausalLM, AutoTokenizer, TrainingArguments
@@ -69,7 +69,7 @@ def train_os_generator(dataset_path: str):
     print(f"Loading training data from {dataset_path}...")
     dataset = load_dataset("json", data_files=dataset_path)
     
-    model_id = "agent-forge/forge-operating-system"
+    model_id = "Qwen/Qwen3-0.6B"
     tokenizer = AutoTokenizer.from_pretrained(model_id)
     model = AutoModelForCausalLM.from_pretrained(model_id, load_in_8bit=True, device_map="auto")
     

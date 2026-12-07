@@ -2,6 +2,7 @@ import os
 import sys
 import asyncio
 import json
+import secrets
 import shutil
 import argparse
 from pathlib import Path
@@ -16,7 +17,8 @@ else:
     print("[FFMPEG] WARNING: ffmpeg not found on PATH. Audio transcription may fail.")
 
 from fastapi import FastAPI, File, UploadFile, HTTPException, WebSocket, WebSocketDisconnect
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
@@ -31,15 +33,15 @@ import wave
 local_whisper = None
 try:
     from faster_whisper import WhisperModel
-    local_whisper = WhisperModel("base", device="cpu", compute_type="int8")
-    print("[STT] Local faster-whisper base model loaded.")
+    local_whisper = WhisperModel(os.getenv("WHISPER_MODEL") or "distil-small.en", device="cpu", compute_type="int8")
+    print("[STT] Local faster-whisper model loaded.")
 except Exception as e:
     print(f"[STT] Local faster-whisper not available ({e}). Using Google ASR fallback.")
 
 # Add parent to path for imports
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from config import NVIDIA_API_KEY, NVIDIA_MODEL, NVIDIA_BASE_URL, LLM_PROVIDER
+from config import BASE_DIR, NVIDIA_API_KEY, NVIDIA_MODEL, NVIDIA_BASE_URL, LLM_PROVIDER
 from models import registry
 from graph import build_graph
 from state import initial_state
@@ -69,19 +71,20 @@ def build_planners() -> dict[str, BasePlanner]:
     def _safe_add(key: str, planner_cls, model_key: str):
         try:
             model = registry.get(model_key)
-            built[key] = planner_cls(model)
+            if model is not None:
+                built[key] = planner_cls(model)
         except Exception as e:
             print(f"[JARVIS] Failed to build {key} planner: {e}")
     _safe_add("code", CodePlanner, "coder")
     _safe_add("research", ResearchPlanner, "research")
-    _safe_add("vision", VisionPlanner, "vision")
+    _safe_add("vision", VisionPlanner, "planner")
     _safe_add("system", SystemPlanner, "system")
     _safe_add("file", FilePlanner, "file")
     _safe_add("memory", MemoryPlanner, "memory")
     _safe_add("browser", BrowserPlanner, "research")
     _safe_add("automation", AutomationPlanner, "system")
     _safe_add("chat", ChatPlanner, "responder")
-    _safe_add("messaging", MessagingPlanner, "messaging")
+    _safe_add("messaging", MessagingPlanner, "planner")
     return built
 
 
@@ -94,9 +97,21 @@ class CommandRequest(BaseModel):
 
 app = FastAPI(title="JARVIS LangGraph Backend (Multi-Model)", version="2.0.0")
 
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+desktop_token = secrets.token_urlsafe(32)
+ui_port = os.getenv("PORT", "3000")
+ui_origins = [f"http://localhost:{ui_port}", f"http://127.0.0.1:{ui_port}"]
+
+@app.middleware("http")
+async def local_client(request, call_next):
+    if request.url.path not in {"/api/health", "/api/tts"} and request.method != "OPTIONS":
+        if not secrets.compare_digest(request.headers.get("x-jarvis-token", ""), desktop_token):
+            return JSONResponse({"detail": "Local client authentication required."}, status_code=403)
+    return await call_next(request)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=ui_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -121,6 +136,7 @@ def broadcast_alert(message: str):
 @app.on_event("startup")
 async def startup():
     global planners, graph, main_loop
+    (BASE_DIR / ".jarvis-token").write_text(desktop_token, encoding="ascii")
     main_loop = asyncio.get_running_loop()
     init_db()
     try:
@@ -140,6 +156,12 @@ async def startup():
     except RuntimeError as e:
         print(f"[JARVIS] WARNING: {e}")
         print("[JARVIS] Running in offline mode with rule-based fallback.")
+
+
+@app.get("/api/mail/briefing")
+def mail_briefing():
+    from tools.messaging import inbox_briefing
+    return inbox_briefing()
 
 
 @app.get("/api/health")
@@ -203,7 +225,7 @@ async def jarvis_command(req: CommandRequest):
     if graph is not None and planners:
         try:
             # Run through LangGraph pipeline: Router → Dispatcher → Aggregator → Tool Executor → Responder
-            state = graph.invoke(state, {"configurable": {"thread_id": "jarvis_main"}})
+            state = await asyncio.to_thread(graph.invoke, state, {"configurable": {"thread_id": "jarvis_main"}})
 
             reply = state.get("response", "Task completed.")
             actions = state.get("actions", [])
@@ -212,9 +234,7 @@ async def jarvis_command(req: CommandRequest):
                 action["_executed"] = True
         except Exception as e:
             print(f"[JARVIS] Graph error: {e}")
-            result = await fallback_parallel(req.command, memory, req.activeContact)
-            reply = result.get("reply", "Task completed.")
-            actions = result.get("actions", [])
+            raise HTTPException(502, "Command interrupted. Check the desktop before trying again.") from e
     else:
         result = await fallback_parallel(req.command, memory, req.activeContact)
         reply = result.get("reply", "Task completed.")
@@ -314,7 +334,8 @@ async def window_control(req: WindowActionRequest):
 
 class AppActionRequest(BaseModel):
     app_name: str
-    action: str = "launch"   # "launch" | "close" | "find"
+    action: str = "launch"
+    website: str = ""
 
 
 @app.post("/api/app/control")
@@ -324,13 +345,17 @@ async def app_control(req: AppActionRequest):
     from tools.app_registry import registry as app_registry
     try:
         action = (req.action or "launch").lower().strip()
-        if action == "close":
+        pending = False
+        if action == "browser":
+            ok, msg, pending = app_registry.open_website(req.app_name, req.website)
+        elif action == "close":
             ok, msg = app_registry.close_app(req.app_name)
         elif action == "find":
-            ok, msg = app_registry.find_app(req.app_name)
+            match = app_registry.find_app(req.app_name)
+            ok, msg = (True, match[1]) if match else (False, "Application not found.")
         else:
-            ok, msg, fallback_browser = app_registry.launch_app(req.app_name)
-        return {"success": bool(ok), "message": msg}
+            ok, msg, pending = app_registry.launch_app(req.app_name)
+        return {"success": bool(ok), "message": msg, "pendingApp": req.app_name if pending else None}
     except Exception as e:
         return {"success": False, "message": f"App control error: {e}"}
 
@@ -437,6 +462,9 @@ WAKE_WORDS = ["hey jarvis", "jarvis", "hey there", "wake up"]
 
 @app.websocket("/api/voice/stream")
 async def voice_stream_endpoint(websocket: WebSocket):
+    if websocket.headers.get("origin") not in ui_origins:
+        await websocket.close(code=1008)
+        return
     await websocket.accept()
     active_websockets.append(websocket)
     voice_state = "idle"
@@ -507,7 +535,7 @@ async def voice_stream_endpoint(websocket: WebSocket):
                 is_speaking = False
                 silence_seconds = 0.0
                 await websocket.send_json({"type": "vad", "status": "speech_end"})
-                transcript = transcribe_pcm(pcm_buffer)
+                transcript = await asyncio.to_thread(transcribe_pcm, pcm_buffer)
                 pcm_buffer = bytes()
                 if transcript.strip():
                     if voice_state == "idle":
@@ -588,6 +616,16 @@ async def delete_contact(req: dict):
         return {"success": False, "message": f"Error deleting contact: {e}"}
 
 
+
+@app.post("/api/media/latest")
+def latest_media(request: CommandRequest):
+    from tools.latest_video import play_latest
+    try:
+        return {"message": play_latest(request.command)}
+    except Exception as exc:
+        return {"message": f"Could not confirm YouTube playback. {str(exc)[:220]}"}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=8000)
@@ -595,4 +633,4 @@ if __name__ == "__main__":
     print(f"[JARVIS] Starting Multi-Model backend on port {args.port}...")
     from tools.scheduler import set_broadcast_callback
     set_broadcast_callback(broadcast_alert)
-    uvicorn.run(app, host="0.0.0.0", port=args.port)
+    uvicorn.run(app, host="127.0.0.1", port=args.port)

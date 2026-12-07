@@ -80,7 +80,8 @@ for text, expected in massive_test_scenarios:
 
 if all_passed:
     print("\nSUCCESS! All massive complex scenarios passed with >= 75% confidence.")
-    model_path = r"c:\Users\mineo\Downloads\Jarvis-The-Real-Assistant-master\Jarvis-The-Real-Assistant-master\jarvis-python\brain\model.joblib"
+    from pathlib import Path
+    model_path = Path(__file__).resolve().parents[1] / "jarvis-python" / "brain" / "model.joblib"
     try:
         model_dir = os.path.dirname(model_path)
         if model_dir and not os.path.isdir(model_dir):

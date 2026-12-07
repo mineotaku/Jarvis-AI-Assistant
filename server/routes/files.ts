@@ -1,3 +1,4 @@
+import { workspaceFile } from "../tools/toolRegistry";
 import { Router } from "express";
 import fs from "fs";
 import path from "path";
@@ -17,8 +18,8 @@ router.get("/api/files", (req, res) => {
     const fileNames = fs.readdirSync(workspacePath);
     const files = [];
     for (const name of fileNames) {
-      const filePath = path.join(workspacePath, name);
       try {
+        const filePath = workspaceFile(name);
         const stats = fs.statSync(filePath);
         if (stats.isDirectory()) continue;
         
@@ -48,7 +49,7 @@ router.post("/api/files/save", (req, res) => {
   if (!filename) return res.status(400).json({ error: "Missing filename parameter" });
   const safeName = path.basename(filename);
   try {
-    fs.writeFileSync(path.join(workspacePath, safeName), content || "", "utf-8");
+    fs.writeFileSync(workspaceFile(safeName), content || "", "utf-8");
     res.json({ success: true, message: `File ${safeName} written to workspace disk.` });
   } catch (e) {
     res.status(500).json({ error: "Failed to write file to disk" });
@@ -59,8 +60,8 @@ router.post("/api/files/delete", (req, res) => {
   const { filename } = req.body;
   if (!filename) return res.status(400).json({ error: "Missing filename parameter" });
   const safeName = path.basename(filename);
-  const filePath = path.join(workspacePath, safeName);
   try {
+    const filePath = workspaceFile(safeName);
     if (fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
       res.json({ success: true, message: `File ${safeName} purged from workspace.` });

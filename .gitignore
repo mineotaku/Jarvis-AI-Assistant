@@ -29,3 +29,6 @@ workspace/bruce_wayne/
 workspace/python.py
 workspace/important.py
 workspace/powershell_script.ps1
+
+!jarvis-python/requirements.txt
+.jarvis-token

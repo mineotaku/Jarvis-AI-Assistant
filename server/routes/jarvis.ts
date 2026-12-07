@@ -1,6 +1,6 @@
 import { Router } from "express";
 import multer from "multer";
-import { getEnvValue } from "../config";
+import { getEnvValue, backendFetch } from "../config";
 import { searchDuckDuckGo } from "../utils/searchDuckDuckGo";
 import { runAgentLoop } from "../tools/agentLoop";
 import { quickRoute } from "../tools/quickRouter";
@@ -11,18 +11,6 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 10 * 1024 * 1024 },
 });
-
-function getPythonBackendUrl(): string {
-  try {
-    const fs = require("fs");
-    const path = require("path");
-    const portFile = fs.readFileSync(path.join(process.cwd(), ".jarvis-port"), "utf-8").trim();
-    if (portFile && !isNaN(Number(portFile))) {
-      return `http://127.0.0.1:${portFile}`;
-    }
-  } catch (e) {}
-  return (process.env.PYTHON_BACKEND_URL || "http://127.0.0.1:8000").replace("localhost", "127.0.0.1");
-}
 
 // ============================================================
 // Preload app index
@@ -40,29 +28,30 @@ router.post("/api/jarvis/command", async (req, res) => {
 
   // Step 1: check if this is a fast-path simple command
   try {
-    const qr = await quickRoute(command);
+    const qr = await quickRoute(command, typeof req.body.pendingApp === "string" ? req.body.pendingApp : undefined);
     if (qr.routed && qr.reply) {
-      return res.json({ reply: qr.reply, actions: [] });
-    }
-  } catch {}
-
-  // Step 2: Try Python LangGraph backend first (faster / more capable)
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 180000);
-    const response = await fetch(`${getPythonBackendUrl()}/api/jarvis/command`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(req.body),
-      signal: controller.signal,
-    });
-    clearTimeout(timeout);
-    if (response.ok) {
-      const data = await response.json();
-      return res.json(data);
+      return res.json({ reply: qr.reply, actions: [], pendingApp: qr.pendingApp });
     }
   } catch {
-    console.log("[JARVIS] Python backend unavailable. Using Node agent loop.");
+    return res.status(502).json({ reply: "The shortcut failed. Check the desktop before retrying." });
+  }
+
+  let pythonReady = false;
+  try {
+    const health = await backendFetch("/api/health", { signal: AbortSignal.timeout(2000) });
+    pythonReady = health.ok && (await health.json()).llm_configured;
+  } catch {}
+  if (pythonReady) {
+    try {
+      const response = await backendFetch("/api/jarvis/command", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(req.body), signal: AbortSignal.timeout(180000)
+      });
+      const data = await response.json();
+      return res.status(response.status).json(response.ok ? data : { reply: data.detail || "Command failed." });
+    } catch {
+      return res.status(502).json({ reply: "Command status unknown. Check the desktop before retrying." });
+    }
   }
 
   // Step 3: Node.js agent loop (no Python dependency)
@@ -95,7 +84,7 @@ router.post("/api/transcribe", (req: any, res) => {
       const formData = new FormData();
       const blob = new Blob([req.file.buffer], { type: req.file.mimetype });
       formData.append("file", blob, req.file.originalname || "audio.wav");
-      const response = await fetch(`${getPythonBackendUrl()}/api/transcribe`, { method: "POST", body: formData });
+      const response = await backendFetch("/api/transcribe", { method: "POST", body: formData });
       if (!response.ok) throw new Error(`Python transcribe failed: ${response.status}`);
       return res.json(await response.json());
     } catch (e: any) {
@@ -111,7 +100,7 @@ router.post("/api/window/control", async (req, res) => {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
-    const response = await fetch(`${getPythonBackendUrl()}/api/window/control`, {
+    const response = await backendFetch("/api/window/control", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action, title, title1, title2 }),
@@ -131,7 +120,7 @@ router.post("/api/app/control", async (req, res) => {
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
-    const response = await fetch(`${getPythonBackendUrl()}/api/app/control`, {
+    const response = await backendFetch("/api/app/control", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ app_name, action }),
@@ -145,7 +134,7 @@ router.post("/api/app/control", async (req, res) => {
 
 router.post("/api/reminders/add", async (req, res) => {
   try {
-    const response = await fetch(`${getPythonBackendUrl()}/api/reminders/add`, {
+    const response = await backendFetch("/api/reminders/add", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req.body),
@@ -158,7 +147,7 @@ router.post("/api/reminders/add", async (req, res) => {
 
 router.get("/api/reminders/active", async (_req, res) => {
   try {
-    const response = await fetch(`${getPythonBackendUrl()}/api/reminders/active`);
+    const response = await backendFetch("/api/reminders/active");
     return res.json(await response.json());
   } catch {
     return res.json([]);
@@ -167,7 +156,7 @@ router.get("/api/reminders/active", async (_req, res) => {
 
 router.post("/api/reminders/cancel", async (req, res) => {
   try {
-    const response = await fetch(`${getPythonBackendUrl()}/api/reminders/cancel`, {
+    const response = await backendFetch("/api/reminders/cancel", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req.body),
@@ -194,6 +183,31 @@ router.get("/api/app/all", (_req, res) => {
 
 router.get("/api/app/status", (_req, res) => {
   return res.json({ indexed: isIndexed(), count: getAppIndex().length });
+});
+
+for (const endpoint of ["/api/contacts", "/api/contacts/save", "/api/contacts/delete"]) {
+  const method = endpoint.endsWith("contacts") ? "get" : "post";
+  router[method](endpoint, async (req, res) => {
+    try {
+      const response = await backendFetch(endpoint, {
+        method: req.method, headers: { "Content-Type": "application/json" },
+        body: method === "post" ? JSON.stringify(req.body) : undefined
+      });
+      res.status(response.status).json(await response.json());
+    } catch {
+      res.status(503).json({ success: false, message: "Contacts require the Python service." });
+    }
+  });
+}
+
+router.get("/api/mail/briefing", async (_req, res) => {
+  res.set("Cache-Control", "no-store");
+  try {
+    const upstream = await backendFetch("/api/mail/briefing", { signal: AbortSignal.timeout(45000) });
+    res.status(upstream.status).json(await upstream.json());
+  } catch {
+    res.status(503).json({ status: "error", message: "Inbox check unavailable. Start the Python service." });
+  }
 });
 
 export default router;

@@ -19,6 +19,7 @@ const PYTHON_PORT = 8000;
 const isDev = !app.isPackaged;
 const ROOT_DIR = isDev ? app.getAppPath() : (process.resourcesPath || path.dirname(app.getPath("exe")));
 
+const DATA_DIR = isDev ? ROOT_DIR : path.join(app.getPath("appData"), "jarvis-virtual-os");
 const FLOAT_WIDTH = 220;
 const FLOAT_HEIGHT = 220;
 
@@ -37,6 +38,7 @@ function log(msg) {
 
 function findPythonPath() {
   const candidates = [
+    path.join(DATA_DIR, "jarvis_env", "Scripts", "python.exe"),
     path.join(ROOT_DIR, "jarvis_env", "Scripts", "python.exe"),
     path.join(ROOT_DIR, "..", "jarvis_env", "Scripts", "python.exe"),
     "python",
@@ -48,7 +50,7 @@ function findPythonPath() {
       return c;
     } catch {}
   }
-  return "python";
+  return null;
 }
 
 function getAvailablePort(startPort) {
@@ -57,7 +59,7 @@ function getAvailablePort(startPort) {
       const server = net.createServer();
       server.once("error", () => tryPort(port + 1));
       server.once("listening", () => { server.close(); resolve(port); });
-      server.listen(port, "0.0.0.0");
+      server.listen(port, "127.0.0.1");
     };
     tryPort(startPort);
   });
@@ -66,9 +68,9 @@ function getAvailablePort(startPort) {
 function waitForPort(port, timeout, resolve) {
   const start = Date.now();
   const check = () => {
-    const req = http.get(`http://localhost:${port}/api/health`, () => {
-      req.destroy();
-      resolve(true);
+    const req = http.get(`http://localhost:${port}/api/health`, (response) => {
+      response.resume();
+      resolve(response.statusCode === 200);
     });
     req.on("error", () => {
       req.destroy();
@@ -121,6 +123,7 @@ function startPythonBackend() {
   return new Promise(async (resolve) => {
     try {
       const pythonPath = findPythonPath();
+      if (!pythonPath) { log("Install Python using resources/Setup-Python.bat."); return resolve(false); }
       const scriptPath = path.join(ROOT_DIR, "jarvis-python", "main.py");
       const port = await getAvailablePort(PYTHON_PORT);
 
@@ -134,7 +137,7 @@ function startPythonBackend() {
       pythonProcess = spawnWithRestart(() => {
         const proc = spawn(pythonPath, [scriptPath, "--port", String(port)], {
           cwd: path.join(ROOT_DIR, "jarvis-python"),
-          env: { ...process.env, PYTHONPATH: path.join(ROOT_DIR, "jarvis-python") },
+          env: { ...process.env, JARVIS_DATA_DIR: DATA_DIR, PYTHONPATH: path.join(ROOT_DIR, "jarvis-python") },
           stdio: ["ignore", "pipe", "pipe"],
           windowsHide: true,
         });
@@ -154,7 +157,7 @@ function startPythonBackend() {
       waitForPort(port, 90000, (success) => {
         if (success) {
           process.env.PYTHON_BACKEND_URL = `http://localhost:${port}`;
-          try { fs.writeFileSync(path.join(ROOT_DIR, ".jarvis-port"), String(port), "utf-8"); } catch (e) {}
+          try { fs.writeFileSync(path.join(DATA_DIR, ".jarvis-port"), String(port), "utf-8"); } catch (e) {}
           log(`Python backend ready on port ${port}`);
         } else {
           log("Python backend failed to start within timeout.");
@@ -176,7 +179,7 @@ function startNodeServer() {
     }
 
     try {
-      const serverScript = path.join(ROOT_DIR, "dist", "server.cjs");
+      const serverScript = path.join(app.getAppPath(), "dist", "server.cjs");
       if (!fs.existsSync(serverScript)) {
         log("Production server not found at " + serverScript);
         return resolve(false);
@@ -185,8 +188,9 @@ function startNodeServer() {
       log(`Starting Node server: node ${serverScript}`);
 
       nodeProcess = spawnWithRestart(() => {
-        const proc = spawn("node", [serverScript], {
-          cwd: ROOT_DIR,
+        const proc = spawn(process.execPath, [serverScript], {
+          cwd: DATA_DIR,
+          env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production", JARVIS_DIST_DIR: path.join(app.getAppPath(), "dist") },
           stdio: ["ignore", "pipe", "pipe"],
           windowsHide: true,
         });
@@ -329,11 +333,11 @@ ipcMain.handle("restore-window", () => {
 app.on("session-created", (session) => {
   session.setPermissionRequestHandler((webContents, permission, callback) => {
     const allowed = ["media", "microphone", "notifications"];
-    callback(allowed.includes(permission));
+    callback(webContents?.getURL().startsWith("http://localhost:3000/") && allowed.includes(permission));
   });
   session.setPermissionCheckHandler((webContents, permission) => {
     const allowed = ["media", "microphone"];
-    return allowed.includes(permission);
+    return Boolean(webContents?.getURL().startsWith("http://localhost:3000/")) && allowed.includes(permission);
   });
 });
 
@@ -341,6 +345,7 @@ app.on("session-created", (session) => {
 app.whenReady().then(async () => {
   log("Starting JARVIS OS Desktop...");
 
+  fs.mkdirSync(DATA_DIR, { recursive: true });
   createTrayIcon();
 
   log("Provisioning background neural and server interfaces...");
@@ -357,6 +362,7 @@ app.whenReady().then(async () => {
     );
   }
 
+  if (!nodeSuccess) { app.quit(); return; }
   createMainWindow();
 
   log("JARVIS OS is ready.");

@@ -49,17 +49,7 @@ def _chain_actions(actions: list[dict]) -> list[dict]:
 
 
 def _resolve_action_conflicts(actions: list[dict]) -> list[dict]:
-    """Detect and resolve conflicting actions from parallel planners.
-
-    Scenario: SystemPlanner tries open_app("instagram") while BrowserPlanner
-    tries browser_navigate("https://instagram.com"). Both are for the same intent
-    but the system one would do dangerous fuzzy matching. Keep browser, discard system.
-
-    Also: if any open_app action references a known web service name AND a
-    corresponding browser_navigate exists for the same domain, prefer browser
-    and discard the open_app. If an open_app references a web service but no
-    browser_navigate exists, we still drop the open_app to prevent unsafe
-    fuzzy matching to a wrong desktop app (e.g. instagram -> telegram)."""
+    """Remove duplicate website launches and conflicting messaging navigation."""
     if not actions:
         return actions
 
@@ -89,14 +79,9 @@ def _resolve_action_conflicts(actions: list[dict]) -> list[dict]:
     # Decide which open_app actions to remove
     indices_to_remove = set()
     for idx, app_id in open_app_entries:
-        for site in WEB_SITE_NAMES:
-            if site in app_id:
-                # Drop open_app for any web service name — these should always
-                # be handled by the browser planner via browser_navigate,
-                # never by fuzzy matching to a desktop app (e.g. "instagram" -> "telegram").
-                indices_to_remove.add(idx)
-                break
-                
+        if any(site in app_id for site in browser_url_sites):
+            indices_to_remove.add(idx)
+
     if "send_telegram" in messaging_entries:
         for idx, url in browser_navigate_urls:
             if "telegram" in url:
